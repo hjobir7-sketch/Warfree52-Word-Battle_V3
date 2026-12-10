@@ -1,0 +1,2070 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>War Word Battle V6 — AI Ustoz & Ingliz Tili Mavzulari</title>
+<style>
+*{box-sizing:border-box}
+:root{--accent:#4338ca;--accent2:#7c3aed;--page:#eef2ff;--ink:#18234b;--surface:#ffffffee;--bg-image:none}
+body{
+  margin:0;
+  background-color:var(--page);
+  background-image:var(--bg-image);
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  color:var(--ink);
+  font:16px system-ui,-apple-system,sans-serif;
+  transition:background .25s,color .25s
+}
+body.has-custom-bg::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:rgba(10,15,35,0.45);
+  backdrop-filter:blur(2px);
+  z-index:-1;
+  pointer-events:none;
+}
+main{max-width:700px;margin:auto;padding:18px;position:relative}
+header{background:linear-gradient(130deg,var(--accent),var(--accent2));color:white;padding:22px 24px;border-radius:24px;box-shadow:0 12px 30px #312e8133;position:relative}
+.header-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge-v5{background:#fbbf24;color:#111827;font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;letter-spacing:.5px}
+.sound-btn{background:#ffffff22;border:1px solid #ffffff44;color:white;padding:6px 12px;border-radius:99px;font-size:13px;margin:0}
+h1{margin:6px 0 4px;font-size:28px;letter-spacing:-.5px}
+.stats-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stat-pill{background:#ffffff1f;padding:6px 12px;border-radius:12px;font-size:13px;font-weight:700}
+section{background:var(--surface);color:#0f172a;border-radius:22px;padding:20px;margin-top:16px;box-shadow:0 8px 24px #312e8112}
+button,select,input{font:inherit;padding:12px 14px;border:1px solid #dbe2ff;border-radius:12px;margin:5px 0;max-width:100%}
+button{background:var(--accent);color:white;cursor:pointer;font-weight:650;transition:transform .12s,opacity .15s,box-shadow .15s}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 6px 14px #312e8126}
+button:active:not(:disabled){transform:translateY(0)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.alt{background:#e0e7ff;color:#3730a3;border-color:#c7d2fe}
+button.danger{background:#fee2e2;color:#991b1b;border-color:#fecaca}
+button.gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#111827;border:none;font-weight:800}
+.group-title{font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:#64748b;font-weight:800;margin:18px 0 6px;display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid button,.grid3 button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center}
+.grid button small,.grid3 button small{color:#ffffffcc;font-size:11px;font-weight:500}
+.controls-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.controls-row select{width:100%}
+.progress-box{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:16px;padding:12px 14px;margin:10px 0}
+.progress-top{display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px}
+.progress-track{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4338ca,#7c3aed,#f59e0b);transition:width .3s}
+.battle-hud{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.fighter{background:#f8fafc;color:#0f172a;border:2px solid #e2e8f0;border-radius:16px;padding:12px;transition:transform .2s}
+.fighter.you-card{border-color:var(--accent)}
+.hp{height:13px;background:#fee2e2;border-radius:99px;overflow:hidden;margin:6px 0}
+.hp>i{display:block;height:100%;background:linear-gradient(90deg,#16a34a,#22c55e);transition:width .28s,background .25s}
+.fighter.hit{animation:hit .38s}
+.fighter.hit .hp>i{background:#dc2626}
+@keyframes hit{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-1deg)}50%{transform:translateX(7px) rotate(1deg)}80%{transform:translateX(-4px)}}
+.combo-badge{display:inline-block;background:linear-gradient(135deg,#f97316,#dc2626);color:white;font-size:11px;font-weight:900;padding:2px 8px;border-radius:99px;margin-left:6px;animation:vsPulse 1s infinite}
+.armor-tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;margin-top:3px}
+.armor-black{background:#111827;color:#fbbf24}
+.armor-white{background:#e2e8f0;color:#1e293b}
+.shop-item{border:1px solid #e2e8f0;border-radius:16px;padding:14px;margin:10px 0;background:#fff;color:#0f172a}
+.wallet{background:linear-gradient(135deg,#ede9fe,#e0e7ff);color:#1e1b4b;padding:12px 14px;border-radius:14px;font-weight:800;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.inventory-card{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #e2e8f0;border-radius:14px;padding:13px;margin:9px 0;background:#fff}
+.battle-items{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.battle-items button{font-size:13px;padding:9px 11px}
+.quest-box{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#451a03;border:1px solid #f59e0b;border-radius:16px;padding:13px 15px;margin:12px 0}
+.quest-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:5px 0}
+.room-card{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border:1px solid #cbd5e1;border-radius:14px;margin:8px 0;background:#f8fafc;color:#0f172a}
+.settings-row{padding:14px 0;border-bottom:1px solid #e2e8f0}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.swatches button{width:42px;height:42px;padding:0;border:3px solid white;outline:1px solid #cbd5e1}
+.bot-banner{display:flex;align-items:center;gap:12px;padding:14px;background:linear-gradient(120deg,#1e1b4b,#6d28d9);color:white;border-radius:16px}
+.bot-avatar{font-size:44px}
+.arena3d{display:flex;justify-content:space-around;align-items:center;gap:18px;padding:18px 8px;background:radial-gradient(ellipse at center,#312e81,#090b1d 75%);border:1px solid #7c3aed;border-radius:20px;margin:12px 0;perspective:700px;min-height:155px;position:relative;overflow:hidden}
+.fighter3d{font-size:62px;filter:drop-shadow(0 12px 8px #0009);animation:fighterFloat 2.4s ease-in-out infinite;transform-style:preserve-3d;text-align:center}
+.fighter3d small{display:block;color:#fde68a;font-size:11px;font-weight:800;margin-top:4px}
+.fighter3d.enemy{animation-delay:.7s}
+@keyframes fighterFloat{0%,100%{transform:translateY(0) rotateY(10deg)}50%{transform:translateY(-10px) rotateY(-6deg)}}
+
+/* Visual Wheel with colored slices + item visuals */
+.wheel-wrap{position:relative;width:min(300px,84vw);aspect-ratio:1;margin:18px auto;display:grid;place-items:center}
+.wheel-pointer{position:absolute;top:-12px;left:50%;transform:translateX(-50%);z-index:5;font-size:28px;filter:drop-shadow(0 4px 6px #0008)}
+.wheel{
+  width:100%;height:100%;border-radius:50%;
+  border:8px solid #fbbf24;
+  background:conic-gradient(
+    #111827 0deg 97.2deg,
+    #e2e8f0 97.2deg 216deg,
+    #f59e0b 216deg 288deg,
+    #ef4444 288deg 342deg,
+    #7c3aed 342deg 360deg
+  );
+  box-shadow:0 0 28px #f59e0b88,inset 0 0 18px #0006;
+  transition:transform 2.8s cubic-bezier(.12,.78,.18,1);
+  position:relative;
+  overflow:hidden;
+}
+.wheel-item{position:absolute;left:50%;top:50%;transform-origin:0 0;font-weight:900;font-size:12px;text-align:center;pointer-events:none}
+.wheel-item .w-badge{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:5px 7px;border-radius:10px;background:#00000099;color:#fff;box-shadow:0 2px 6px #0007}
+.wheel-center{position:relative;z-index:4;background:#111827;color:#fbbf24;border:3px solid #fbbf24;width:74px;height:74px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;text-align:center;box-shadow:0 4px 14px #0009}
+.wheel-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.legend-chip{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;border:1px solid #e2e8f0;background:#f8fafc;font-size:13px;font-weight:700}
+.loot-card{border:2px solid #fbbf24;background:linear-gradient(135deg,#1e1b4b,#312e81);color:white;border-radius:16px;padding:15px;margin:10px 0;font-weight:700}
+.hp-label{display:flex;justify-content:space-between;font-weight:700;font-size:14px}
+#word{font-size:32px;font-weight:800;text-align:center;padding:24px;background:#f5f3ff;color:#1e1b4b;border-radius:16px;overflow-wrap:anywhere;border:2px solid #ddd6fe}
+progress{width:100%;height:10px;accent-color:#7c3aed}
+small{color:#64748b}
+#status{min-height:24px;font-weight:600;color:var(--accent)}
+label{display:block;font-size:14px;font-weight:600}
+.server-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#94a3b8;margin-right:6px}
+.server-dot.ok{background:#22c55e;box-shadow:0 0 8px #22c55e}
+.bg-preview{width:100%;height:110px;border-radius:14px;border:2px dashed #94a3b8;background:#f8fafc center/cover no-repeat;display:grid;place-items:center;margin:8px 0;font-size:13px;font-weight:700;color:#475569;overflow:hidden}
+@media(max-width:460px){.grid,.grid3,.controls-row,.wheel-legend{grid-template-columns:1fr}}
+
+/* Upgraded 3D Entrance Arena with Aura, Pedestals & Sparkles */
+.lobby-arena{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-around;
+  min-height:265px;margin:12px 0;padding:28px 12px 24px;
+  border-radius:24px;
+  background:
+    radial-gradient(circle at 22% 55%, #3b82f633 0%, transparent 40%),
+    radial-gradient(circle at 78% 55%, #ef444433 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 78%, #9a3412 0, #312e81 42%, #070914 82%);
+  border:1.5px solid #a78bfa;
+  perspective:950px;
+  box-shadow:inset 0 -24px 48px #000b,0 14px 32px #312e8166
+}
+.lobby-arena:before{
+  content:"";position:absolute;inset:auto -12% -52px;height:125px;
+  background:repeating-linear-gradient(90deg,#fbbf2422 0 2px,transparent 2px 42px),
+             repeating-linear-gradient(0deg,#ffffff10 0 2px,transparent 2px 26px),
+             linear-gradient(#f59e0b44,#090d1f);
+  transform:rotateX(68deg);transform-origin:bottom;z-index:-1
+}
+.arena-ring{
+  position:absolute;bottom:14px;width:126px;height:26px;border-radius:50%;
+  border:2px solid #fbbf2488;box-shadow:0 0 18px #f59e0b66,inset 0 0 12px #fbbf2444;
+  animation:ringPulse 2.4s ease-in-out infinite;pointer-events:none
+}
+.arena-ring.left{left:13%}
+.arena-ring.right{right:13%;border-color:#ef444488;box-shadow:0 0 18px #ef444466,inset 0 0 12px #ef444444}
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+.lobby-title{position:absolute;top:11px;left:0;right:0;text-align:center;color:#fde68a;font-weight:1000;letter-spacing:3px;text-shadow:0 0 16px #f97316;font-size:15px}
+.lobby-warrior{position:relative;width:116px;height:182px;transform-style:preserve-3d;filter:drop-shadow(0 16px 10px #000c);animation:warriorIdle 2.4s ease-in-out infinite;z-index:2}
+.lobby-warrior.enemy{animation-delay:.55s;transform:rotateY(-22deg) scaleX(-1)}
+.lobby-warrior.player{transform:rotateY(22deg)}
+.w-cape{position:absolute;left:18px;top:66px;width:78px;height:78px;clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);background:linear-gradient(180deg,#dc2626,#7f1d1d);opacity:.92;transform:translateZ(-6px)}
+.lobby-warrior.enemy .w-cape{background:linear-gradient(180deg,#2563eb,#1e3a8a)}
+.w-head{position:absolute;left:39px;top:27px;width:38px;height:40px;border-radius:45% 45% 38% 38%;background:linear-gradient(120deg,#fcd9b2,#795548 70%,#251b1b);border:3px solid #e2e8f0;box-shadow:inset -7px -3px 0 #0005}
+.w-helm{position:absolute;left:33px;top:16px;width:50px;height:25px;border-radius:50% 50% 8px 8px;background:linear-gradient(135deg,#fef3c7,#94a3b8 45%,#1e293b);border:2px solid #fbbf24;z-index:2}
+.w-crest{position:absolute;left:53px;top:5px;width:10px;height:15px;border-radius:8px 8px 0 0;background:linear-gradient(#fde047,#ef4444);z-index:3}
+.w-body{position:absolute;left:25px;top:65px;width:66px;height:66px;clip-path:polygon(16% 0,84% 0,100% 100%,0 100%);background:linear-gradient(100deg,#334155,#e2e8f0 42%,#475569 70%,#111827);border:2px solid #fbbf24;box-shadow:inset 0 0 0 5px #ffffff22}
+.w-body:after{content:"";position:absolute;left:28px;top:0;width:8px;height:100%;background:#fbbf24;opacity:.85}
+.w-arm{position:absolute;top:69px;width:17px;height:65px;border-radius:12px;background:linear-gradient(90deg,#64748b,#f1f5f9,#334155);transform-origin:top;box-shadow:0 0 0 2px #0f172a}
+.w-arm.left{left:17px;transform:rotate(24deg)}.w-arm.right{right:12px;transform:rotate(-28deg)}
+.w-leg{position:absolute;top:124px;width:23px;height:47px;border-radius:7px;background:linear-gradient(90deg,#1e293b,#94a3b8,#0f172a);transform-origin:top}.w-leg.left{left:31px;transform:rotate(7deg)}.w-leg.right{right:29px;transform:rotate(-7deg)}
+.w-sword{position:absolute;right:-2px;top:44px;width:8px;height:110px;border-radius:8px;background:linear-gradient(90deg,#94a3b8,#fff,#cbd5e1);transform:rotate(-30deg);transform-origin:bottom;box-shadow:0 0 16px #93c5fd;animation:swordFlash 1.8s ease-in-out infinite}
+.w-sword:after{content:"";position:absolute;bottom:16px;left:-10px;width:28px;height:7px;background:#fbbf24;border-radius:4px}
+.lobby-warrior.enemy .w-sword{animation-delay:.8s;box-shadow:0 0 16px #fca5a5}
+.lobby-vs{font-size:32px;font-weight:1000;color:#fbbf24;text-shadow:0 0 20px #f97316,0 3px 0 #7f1d1d;animation:vsPulse 1.4s ease-in-out infinite;z-index:3}
+.lobby-name{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:#fde68a;font-size:11px;font-weight:900;letter-spacing:.6px;text-shadow:0 2px 6px #000;white-space:nowrap}
+@keyframes warriorIdle{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -10px;rotate:1.5deg}}
+@keyframes swordFlash{0%,100%{filter:brightness(1);rotate:0deg}50%{filter:brightness(2.4);rotate:-10deg}}
+@keyframes vsPulse{0%,100%{scale:1}50%{scale:1.22}}
+@media(prefers-reduced-motion:reduce){.lobby-warrior,.lobby-vs,.w-sword,.arena-ring{animation:none}}
+
+.tutor-card{border:1px solid #c7d2fe;background:linear-gradient(135deg,#f5f3ff,#eef2ff);border-radius:16px;padding:15px;margin:10px 0;color:#0f172a}
+.tutor-msg{background:#fff;border-left:4px solid var(--accent);border-radius:12px;padding:12px 14px;margin:10px 0;line-height:1.55;white-space:pre-line}
+.topic-chip-row{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+.topic-chip{background:#e0e7ff;color:#312e81;border:1px solid #c7d2fe;padding:7px 11px;border-radius:99px;font-size:13px;font-weight:700;cursor:pointer;margin:0}
+.topic-chip.active{background:var(--accent);color:#fff}
+.grammar-box{border:1px solid #e2e8f0;background:#fff;border-radius:16px;padding:15px;margin:12px 0}
+.example-box{background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}
+.yt-link-btn{display:inline-flex;align-items:center;gap:6px;background:#dc2626;color:#fff !important;text-decoration:none;padding:10px 14px;border-radius:12px;font-weight:700;font-size:14px;margin:6px 6px 6px 0}
+.yt-link-btn.sec{background:#1e293b}
+.admin-box{border:2px solid #f59e0b;background:#fffbeb;border-radius:16px;padding:14px;margin:12px 0;color:#451a03}
+.admin-pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;font-size:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word;max-height:220px}
+
+.voice-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.voice-controls button{flex:1;min-width:130px}
+.tutor-input{width:100%;min-height:48px}
+.tutor-answer{white-space:pre-wrap;line-height:1.65}
+.tutor-state{font-size:13px;color:#475569;margin:6px 0}
+.voice-select{width:100%;margin:6px 0}
+
+/* V6.2.1 visual polish — presentation only; gameplay logic remains unchanged */
+:root{
+  --page:#080d1c; --ink:#e8edff; --surface:rgba(18,27,50,.94);
+  --accent:#6478ff; --accent2:#9b5cff;
+}
+body{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(83,67,210,.26),transparent 38%),
+    radial-gradient(ellipse at 90% 18%,rgba(0,190,210,.13),transparent 34%),
+    linear-gradient(145deg,#070b16 0%,#101a32 52%,#090f20 100%);
+  color:#e8edff; min-height:100vh;
+}
+main{max-width:820px;padding:20px 16px 42px}
+header{
+  border:1px solid rgba(255,255,255,.18);
+  background:linear-gradient(125deg,#263b88 0%,#5136a6 52%,#087e91 100%);
+  box-shadow:0 20px 55px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.22);
+  overflow:hidden;
+}
+header:after{
+  content:"";position:absolute;width:220px;height:220px;right:-70px;top:-110px;
+  border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 24px #ffffff0a,0 0 0 50px #ffffff08;
+  pointer-events:none;
+}
+section{
+  background:linear-gradient(155deg,rgba(25,37,66,.97),rgba(14,23,43,.97));
+  color:#e9eeff;border:1px solid rgba(160,180,255,.16);
+  box-shadow:0 14px 36px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter:blur(14px);
+}
+button,select,input{
+  border:1px solid rgba(160,180,255,.24);border-radius:14px;
+}
+button{
+  background:linear-gradient(135deg,#586eff,#7848d9);
+  box-shadow:0 5px 14px rgba(70,76,190,.2);
+}
+button.alt{background:#202e50;color:#dce5ff;border-color:#40527c}
+button.danger{background:linear-gradient(135deg,#8e293c,#c13e50);color:#fff}
+button.gold{background:linear-gradient(135deg,#f8cb55,#d58a22);color:#211706}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid #8de7ff;outline-offset:2px;
+}
+input,select{background:#111d36;color:#edf2ff}
+input::placeholder{color:#9ba9c8}
+.group-title{color:#a9b8df}
+#word{
+  position:relative;isolation:isolate;margin:20px 0 16px;min-height:142px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(30px,6vw,46px);letter-spacing:.3px;
+  color:#fff;background:linear-gradient(135deg,#263e85 0%,#5940b2 55%,#167f91 100%);
+  border:1px solid rgba(255,255,255,.28);border-radius:24px;padding:28px 20px;
+  box-shadow:0 18px 34px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.25);
+  text-shadow:0 3px 12px #07102c88;overflow:hidden;
+}
+#word:before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.25;
+  background:radial-gradient(circle at 12% 10%,#fff 0 1px,transparent 2px),
+             radial-gradient(circle at 82% 75%,#fff 0 1px,transparent 2px);
+  background-size:28px 28px,36px 36px;
+}
+#content>small{display:block;color:#b9c8e9;line-height:1.6}
+#content>p{color:#f2f5ff}
+.dictionary-word-card{
+  padding:13px 15px!important;margin:9px 0!important;border:1px solid #34476e!important;
+  border-radius:14px;background:linear-gradient(120deg,#1b2a4a,#17233e);
+  color:#f1f5ff;font-weight:700;box-shadow:0 7px 18px #0003;
+  overflow-wrap:anywhere;
+}
+.progress-box,.quest-box,.grammar-box,.example-box,.admin-box,.tutor-card,.room-card,.loot-card{
+  background:linear-gradient(145deg,#1b2a4a,#14213b)!important;
+  color:#eaf0ff!important;border:1px solid #34476e!important;
+  box-shadow:0 10px 24px #0003;
+}
+.progress-track{background:#33415e}
+.progress-fill{background:linear-gradient(90deg,#40d6c7,#6478ff,#b16bff)}
+.fighter,.shop-item,.inventory-card{
+  background:linear-gradient(145deg,#1b2a49,#142039)!important;
+  color:#f0f4ff!important;border:1px solid #3a4d75!important;
+  box-shadow:0 9px 22px #0003;
+}
+.fighter.you-card{border-color:#7185ff!important;box-shadow:0 0 0 1px #7185ff44,0 10px 24px #0004}
+.wallet{background:linear-gradient(120deg,#293e7c,#523d91);color:#fff;border:1px solid #8799ff55}
+.stat-pill{background:#ffffff20;border:1px solid #ffffff22}
+.topic-chip{filter:drop-shadow(0 4px 7px #0003)}
+.wheel{filter:drop-shadow(0 12px 24px #0006)}
+a{color:#8edfff}
+small{line-height:1.55}
+@media(max-width:520px){
+  main{padding:12px 10px 30px}
+  header{padding:18px;border-radius:20px}
+  h1{font-size:24px}
+  section{padding:15px;border-radius:18px}
+  #word{min-height:125px;border-radius:20px;padding:22px 14px}
+  .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .battle-hud{gap:7px}
+  .fighter{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="header-top">
+      <span class="badge-v5">V6 AI USTOZ • MAVZULAR • RANK + ETAP</span>
+      <button class="sound-btn" id="soundToggle" onclick="toggleSound()">🔊 Ovoz: Yoqilgan</button>
+    </div>
+    <h1>War Word Battle</h1>
+    <div class="stats-strip" id="headerStats"></div>
+  </header>
+
+  <section id="home">
+    <div class="lobby-arena" aria-label="3D jangchilar animatsiyasi">
+      <div class="lobby-title">⚔️ WAR WORD ARENA ⚔️</div>
+      <div class="arena-ring left"></div>
+      <div class="arena-ring right"></div>
+      <div class="lobby-warrior player">
+        <div class="w-cape"></div><div class="w-crest"></div><div class="w-helm"></div><div class="w-head"></div><div class="w-body"></div>
+        <div class="w-arm left"></div><div class="w-arm right"></div>
+        <div class="w-leg left"></div><div class="w-leg right"></div>
+        <div class="w-sword"></div><div class="lobby-name" id="arenaPlayerLabel">PLAYER 1</div>
+      </div>
+      <div class="lobby-vs">VS</div>
+      <div class="lobby-warrior enemy">
+        <div class="w-cape"></div><div class="w-crest"></div><div class="w-helm"></div><div class="w-head"></div><div class="w-body"></div>
+        <div class="w-arm left"></div><div class="w-arm right"></div>
+        <div class="w-leg left"></div><div class="w-leg right"></div>
+        <div class="w-sword"></div><div class="lobby-name" id="arenaBotLabel">BOT • AUTO-RANK</div>
+      </div>
+    </div>
+
+    <div id="stageProgressBox"></div>
+
+    <div class="controls-row">
+      <label>Tarjima yo‘nalishi
+        <select id="dir">
+          <option value="en:uz">English → Uzbek</option>
+          <option value="uz:en">Uzbek → English</option>
+          <option value="ru:uz">Russian → Uzbek</option>
+          <option value="uz:ru">Uzbek → Russian</option>
+          <option value="en:ru">English → Russian</option>
+          <option value="ru:en">Russian → English</option>
+        </select>
+      </label>
+      <label>Har savol vaqti
+        <select id="seconds">
+          <option value="15">15 soniya (Tezkor)</option>
+          <option value="20" selected>20 soniya (Standart)</option>
+          <option value="30">30 soniya (O‘rganish)</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="dailyQuestCard"></div>
+
+    <div class="group-title">🧠 AI Ustoz va Ingliz Tili Mavzulari</div>
+    <div class="grid">
+      <button class="gold" onclick="aiTutor()">🤖 AI Ustoz<small>Savol-javob, tushuntirish va Admin</small></button>
+      <button onclick="grammarTopics()">📘 Ingliz tili mavzulari<small>Olmoshlar, Zamonlar, Fe’llar + YouTube</small></button>
+    </div>
+
+    <div class="group-title">⚔️ Jang Arenasi</div>
+    <div class="grid">
+      <button onclick="aiBattle()">🤖 AI BOT Jang<small id="botModeSub">Avto-Rank • Bronya va Kombo</small></button>
+      <button onclick="online()">🏆 Online Battle<small>2–8 o‘yinchi • Jonli xonalar</small></button>
+    </div>
+
+    <div class="group-title">📚 O‘rganish va Sinov</div>
+    <div class="grid">
+      <button onclick="cards()">🃏 Kartochkalar<small>Yodlagach keyingi etapga!</small></button>
+      <button onclick="quiz()">⚡ Taymerli test<small>20 ta tezkor savol</small></button>
+      <button onclick="dictionary()">📖 Lug‘at (So‘zlar)<small>132 ta so‘z qidiruvi</small></button>
+      <button onclick="exam()">🎓 Daraja sinovi<small>Keyingi darajani ochish</small></button>
+    </div>
+
+    <div class="group-title">🎁 Bonuslar, Do‘kon va Profil</div>
+    <div class="grid3">
+      <button class="gold" onclick="dailyWheel()">🎡 Kunlik baraban<small>Rangli narsalar yuting</small></button>
+      <button onclick="shop()">🛒 Magazin<small>Qora 90 • Oq 70 token</small></button>
+      <button onclick="inventory()">🎒 Inventar<small>Buyumlar va bronya</small></button>
+    </div>
+    <div class="grid" style="margin-top:6px">
+      <button class="alt" onclick="results()">📈 Natijalar va Reyting</button>
+      <button class="alt" onclick="settings()">⚙️ Sozlamalar va Fon Rasmi</button>
+    </div>
+    <p style="margin:12px 0 0;font-size:13px"><span class="server-dot" id="srvDot"></span><span id="srvText">Server holati tekshirilmoqda...</span></p>
+  </section>
+
+  <section id="panel" hidden>
+    <button class="alt" onclick="back()">← Bosh menyuga qaytish</button>
+    <h2 id="title"></h2>
+    <div id="content"></div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+
+<script>
+const WORDS = [{"id": "w001", "en": "book", "uz": "kitob", "ru": "книга", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w002", "en": "pen", "uz": "ruchka", "ru": "ручка", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w003", "en": "pencil", "uz": "qalam", "ru": "карандаш", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w004", "en": "notebook", "uz": "daftar", "ru": "тетрадь", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w005", "en": "bag", "uz": "sumka", "ru": "сумка", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w006", "en": "table", "uz": "stol", "ru": "стол", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w007", "en": "chair", "uz": "stul", "ru": "стул", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w008", "en": "door", "uz": "eshik", "ru": "дверь", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w009", "en": "window", "uz": "deraza", "ru": "окно", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w010", "en": "house", "uz": "uy", "ru": "дом", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w011", "en": "room", "uz": "xona", "ru": "комната", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w012", "en": "bed", "uz": "karavot", "ru": "кровать", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w013", "en": "blanket", "uz": "adyol", "ru": "одеяло", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w014", "en": "pillow", "uz": "yostiq", "ru": "подушка", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w015", "en": "cup", "uz": "piyola", "ru": "чашка", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w016", "en": "plate", "uz": "likopcha", "ru": "тарелка", "kind": "word", "topic": "Uy va maktab", "level": 1}, {"id": "w017", "en": "spoon", "uz": "qoshiq", "ru": "ложка", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w018", "en": "fork", "uz": "sanchqi", "ru": "вилка", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w019", "en": "knife", "uz": "pichoq", "ru": "нож", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w020", "en": "bottle", "uz": "shisha idish", "ru": "бутылка", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w021", "en": "apple", "uz": "olma", "ru": "яблоко", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w022", "en": "pear", "uz": "nok", "ru": "груша", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w023", "en": "banana", "uz": "banan", "ru": "банан", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w024", "en": "orange", "uz": "apelsin", "ru": "апельсин", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w025", "en": "peach", "uz": "shaftoli", "ru": "персик", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w026", "en": "lemon", "uz": "limon", "ru": "лимон", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w027", "en": "carrot", "uz": "sabzi", "ru": "морковь", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w028", "en": "potato", "uz": "kartoshka", "ru": "картофель", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w029", "en": "tomato", "uz": "pomidor", "ru": "помидор", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w030", "en": "cucumber", "uz": "bodring", "ru": "огурец", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w031", "en": "onion", "uz": "piyoz", "ru": "лук", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w032", "en": "egg", "uz": "tuxum", "ru": "яйцо", "kind": "word", "topic": "Oziq-ovqat", "level": 1}, {"id": "w033", "en": "cake", "uz": "tort", "ru": "торт", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w034", "en": "sandwich", "uz": "sendvich", "ru": "бутерброд", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w035", "en": "cat", "uz": "mushuk", "ru": "кошка", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w036", "en": "dog", "uz": "it", "ru": "собака", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w037", "en": "horse", "uz": "ot", "ru": "лошадь", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w038", "en": "cow", "uz": "sigir", "ru": "корова", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w039", "en": "sheep", "uz": "qo‘y", "ru": "овца", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w040", "en": "goat", "uz": "echki", "ru": "коза", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w041", "en": "rabbit", "uz": "quyon", "ru": "кролик", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w042", "en": "bird", "uz": "qush", "ru": "птица", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w043", "en": "duck", "uz": "o‘rdak", "ru": "утка", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w044", "en": "chicken", "uz": "tovuq", "ru": "курица", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w045", "en": "fish", "uz": "baliq", "ru": "рыба", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w046", "en": "tree", "uz": "daraxt", "ru": "дерево", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w047", "en": "flower", "uz": "gul", "ru": "цветок", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w048", "en": "leaf", "uz": "barg", "ru": "лист", "kind": "word", "topic": "Hayvonlar va tabiat", "level": 1}, {"id": "w049", "en": "stone", "uz": "tosh", "ru": "камень", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w050", "en": "mountain", "uz": "tog‘", "ru": "гора", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w051", "en": "river", "uz": "daryo", "ru": "река", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w052", "en": "lake", "uz": "ko‘l", "ru": "озеро", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w053", "en": "bridge", "uz": "ko‘prik", "ru": "мост", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w054", "en": "road", "uz": "yo‘l", "ru": "дорога", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w055", "en": "car", "uz": "avtomobil", "ru": "автомобиль", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w056", "en": "bus", "uz": "avtobus", "ru": "автобус", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w057", "en": "train", "uz": "poyezd", "ru": "поезд", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w058", "en": "bicycle", "uz": "velosiped", "ru": "велосипед", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w059", "en": "plane", "uz": "samolyot", "ru": "самолёт", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w060", "en": "boat", "uz": "qayiq", "ru": "лодка", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w061", "en": "shirt", "uz": "ko‘ylak", "ru": "рубашка", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w062", "en": "jacket", "uz": "kurtka", "ru": "куртка", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w063", "en": "coat", "uz": "palto", "ru": "пальто", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w064", "en": "hat", "uz": "bosh kiyim", "ru": "шапка", "kind": "word", "topic": "Transport", "level": 1}, {"id": "w065", "en": "scarf", "uz": "sharf", "ru": "шарф", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w066", "en": "shoe", "uz": "poyabzal", "ru": "туфля", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w067", "en": "sock", "uz": "paypoq", "ru": "носок", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w068", "en": "belt", "uz": "kamar", "ru": "ремень", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w069", "en": "watch", "uz": "qo‘l soati", "ru": "наручные часы", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w070", "en": "phone", "uz": "telefon", "ru": "телефон", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w071", "en": "computer", "uz": "kompyuter", "ru": "компьютер", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w072", "en": "keyboard", "uz": "klaviatura", "ru": "клавиатура", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w073", "en": "screen", "uz": "ekran", "ru": "экран", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w074", "en": "camera", "uz": "kamera", "ru": "камера", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w075", "en": "radio", "uz": "radio", "ru": "радио", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w076", "en": "lamp", "uz": "chiroq", "ru": "лампа", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w077", "en": "clock", "uz": "soat", "ru": "часы", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w078", "en": "mirror", "uz": "ko‘zgu", "ru": "зеркало", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w079", "en": "brush", "uz": "cho‘tka", "ru": "щётка", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w080", "en": "comb", "uz": "taroq", "ru": "расчёска", "kind": "word", "topic": "Kiyim va texnika", "level": 1}, {"id": "w081", "en": "towel", "uz": "sochiq", "ru": "полотенце", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w082", "en": "key", "uz": "kalit", "ru": "ключ", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w083", "en": "lock", "uz": "qulf", "ru": "замок", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w084", "en": "box", "uz": "quti", "ru": "коробка", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w085", "en": "basket", "uz": "savat", "ru": "корзина", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w086", "en": "ball", "uz": "to‘p", "ru": "мяч", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w087", "en": "racket", "uz": "raketka", "ru": "ракетка", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w088", "en": "toy", "uz": "o‘yinchoq", "ru": "игрушка", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w089", "en": "doll", "uz": "qo‘g‘irchoq", "ru": "кукла", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w090", "en": "picture", "uz": "rasm", "ru": "картинка", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w091", "en": "map", "uz": "xarita", "ru": "карта", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w092", "en": "letter", "uz": "xat", "ru": "письмо", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w093", "en": "ticket", "uz": "chipta", "ru": "билет", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w094", "en": "newspaper", "uz": "gazeta", "ru": "газета", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w095", "en": "magazine", "uz": "jurnal", "ru": "журнал", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w096", "en": "school", "uz": "maktab", "ru": "школа", "kind": "word", "topic": "Buyumlar", "level": 1}, {"id": "w097", "en": "library", "uz": "kutubxona", "ru": "библиотека", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w098", "en": "hospital", "uz": "shifoxona", "ru": "больница", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w099", "en": "shop", "uz": "do‘kon", "ru": "магазин", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w100", "en": "park", "uz": "bog‘", "ru": "парк", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w101", "en": "museum", "uz": "muzey", "ru": "музей", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w102", "en": "hotel", "uz": "mehmonxona", "ru": "гостиница", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w103", "en": "station", "uz": "bekat", "ru": "станция", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w104", "en": "airport", "uz": "aeroport", "ru": "аэропорт", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w105", "en": "market", "uz": "bozor", "ru": "рынок", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w106", "en": "village", "uz": "qishloq", "ru": "деревня", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w107", "en": "city", "uz": "shahar", "ru": "город", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w108", "en": "street", "uz": "ko‘cha", "ru": "улица", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w109", "en": "garden", "uz": "bog‘cha", "ru": "садик", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "w110", "en": "umbrella", "uz": "soyabon", "ru": "зонт", "kind": "word", "topic": "Shahar", "level": 1}, {"id": "new3", "en": "journey", "uz": "sayohat", "ru": "путешествие", "kind": "word", "topic": "Yangi so‘zlar", "level": 2}, {"id": "new9", "en": "weather", "uz": "ob-havo", "ru": "погода", "kind": "word", "topic": "Yangi so‘zlar", "level": 2}, {"id": "new10", "en": "experience", "uz": "tajriba", "ru": "опыт", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new11", "en": "knowledge", "uz": "bilim", "ru": "знание", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new12", "en": "success", "uz": "muvaffaqiyat", "ru": "успех", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new13", "en": "responsibility", "uz": "mas’uliyat", "ru": "ответственность", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new14", "en": "opportunity", "uz": "imkoniyat", "ru": "возможность", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new15", "en": "decision", "uz": "qaror", "ru": "решение", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new16", "en": "research", "uz": "tadqiqot", "ru": "исследование", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new17", "en": "education", "uz": "ta’lim", "ru": "образование", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new18", "en": "environment", "uz": "atrof-muhit", "ru": "окружающая среда", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new19", "en": "achievement", "uz": "yutuq", "ru": "достижение", "kind": "word", "topic": "Yangi so‘zlar", "level": 3}, {"id": "new20", "en": "analysis", "uz": "tahlil", "ru": "анализ", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new21", "en": "strategy", "uz": "strategiya", "ru": "стратегия", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new22", "en": "innovation", "uz": "yangilik", "ru": "инновация", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new23", "en": "investment", "uz": "sarmoya", "ru": "инвестиция", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new24", "en": "development", "uz": "rivojlanish", "ru": "развитие", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new25", "en": "negotiation", "uz": "muzokara", "ru": "переговоры", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new26", "en": "efficiency", "uz": "samaradorlik", "ru": "эффективность", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new27", "en": "evidence", "uz": "dalil", "ru": "доказательство", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new28", "en": "evaluation", "uz": "baholash", "ru": "оценка", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}, {"id": "new29", "en": "sustainability", "uz": "barqarorlik", "ru": "устойчивость", "kind": "word", "topic": "Yangi so‘zlar", "level": 4}];
+const $ = id => document.getElementById(id);
+
+const Sound = {
+  ctx: null,
+  enabled: true,
+  play(type) {
+    if (!this.enabled) return;
+    try {
+      if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const ctx = this.ctx;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const now = ctx.currentTime;
+      if (type === 'hit') {
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(520, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.16);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.17);
+        osc.start(now); osc.stop(now + 0.17);
+      } else if (type === 'combo') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.setValueAtTime(660, now + 0.08);
+        osc.frequency.setValueAtTime(880, now + 0.16);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.28);
+        osc.start(now); osc.stop(now + 0.28);
+      } else if (type === 'wrong') {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(180, now);
+        osc.frequency.linearRampToValueAtTime(110, now + 0.22);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.23);
+        osc.start(now); osc.stop(now + 0.23);
+      } else if (type === 'win') {
+        osc.type = 'triangle';
+        [523, 659, 784, 1046].forEach((f, idx) => osc.frequency.setValueAtTime(f, now + idx * 0.11));
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.52);
+        osc.start(now); osc.stop(now + 0.52);
+      } else if (type === 'power') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(300, now);
+        osc.frequency.exponentialRampToValueAtTime(900, now + 0.25);
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+        osc.start(now); osc.stop(now + 0.26);
+      }
+    } catch {}
+  }
+};
+
+let state;
+try { state = JSON.parse(localStorage.getItem('ww3')); } catch {}
+if (!state || !Number.isInteger(state.level) || state.level < 1 || state.level > 4) {
+  state = { level: 1, since: Date.now(), known: [], tests: 0, best: 0 };
+}
+const todayStr = () => new Date().toLocaleDateString('en-CA');
+Object.assign(state, {
+  wheelDate: state.wheelDate || '',
+  tokens: Number.isFinite(state.tokens) ? state.tokens : 120,
+  xp: Number.isFinite(state.xp) ? state.xp : 0,
+  inventory: state.inventory || { strength: 1, double: 0, life: 0, totem: 0, blackKit: 0, whiteKit: 0 },
+  battles: Number.isFinite(state.battles) ? state.battles : 0,
+  wins: Number.isFinite(state.wins) ? state.wins : 0,
+  sound: state.sound !== false,
+  customBg: state.customBg || '',
+  quest: state.quest && state.quest.date === todayStr() ? state.quest : { date: todayStr(), words: 0, battles: 0, claimed: false },
+  theme: state.theme || { accent: '#4338ca', accent2: '#7c3aed', page: '#eef2ff', ink: '#18234b' }
+});
+for (const k of ['strength', 'double', 'life', 'totem', 'blackKit', 'whiteKit']) {
+  state.inventory[k] = Number.isFinite(state.inventory[k]) ? state.inventory[k] : 0;
+}
+Sound.enabled = state.sound;
+$('soundToggle').textContent = Sound.enabled ? '🔊 Ovoz: Yoqilgan' : '🔇 Ovoz: O‘chiq';
+
+function toggleSound() {
+  Sound.enabled = !Sound.enabled;
+  state.sound = Sound.enabled;
+  save();
+  $('soundToggle').textContent = Sound.enabled ? '🔊 Ovoz: Yoqilgan' : '🔇 Ovoz: O‘chiq';
+}
+
+let timer = null, sock = null, mode = '', pool = [], i = 0, score = 0, locked = false, examMode = false;
+const names = ['Beginner', 'Elementary', 'Intermediate', 'Upper Intermediate'];
+
+// Auto-Rank helper based on level, XP, and mastered words
+function getAutoRank(lvl, xpVal, knownCount) {
+  const power = (lvl - 1) * 150 + xpVal + knownCount * 3;
+  if (power >= 750) return { title: '👑 Grandmaster Rank', diff: 'master', badge: '#f59e0b' };
+  if (power >= 450) return { title: '🔴 Diamond Rank', diff: 'expert', badge: '#ef4444' };
+  if (power >= 220) return { title: '🟣 Platinum Rank', diff: 'hard', badge: '#8b5cf6' };
+  if (power >= 90)  return { title: '🔵 Gold Rank', diff: 'normal', badge: '#3b82f6' };
+  return { title: '🟢 Bronze Rank', diff: 'easy', badge: '#10b981' };
+}
+
+// Check if all words in current level are memorized -> automatically advance stage!
+function checkLevelMasteryAutoAdvance() {
+  let advanced = false;
+  while (state.level < 4) {
+    const levelWords = WORDS.filter(w => w.level === state.level);
+    const allKnown = levelWords.length > 0 && levelWords.every(w => state.known.includes(w.id));
+    if (allKnown) {
+      const finishedName = names[state.level - 1];
+      state.level++;
+      state.since = Date.now();
+      state.tokens += 50;
+      state.xp += 50;
+      advanced = true;
+      Sound.play('win');
+      setTimeout(() => {
+        alert(`🎉 TABRIKLAYMIZ!
+
+"${finishedName}" bosqichidagi barcha so‘zlarni yodladingiz!
+Avtomatik keyingi etapga o‘tdingiz: "${names[state.level - 1]}"!
+
+Bonus: +50 🪙 token va +50 ⭐ XP!`);
+      }, 120);
+    } else {
+      break;
+    }
+  }
+  return advanced;
+}
+
+function applyThemeAndBg() {
+  let t = state.theme || {};
+  document.documentElement.style.setProperty('--accent', t.accent || '#4338ca');
+  document.documentElement.style.setProperty('--accent2', t.accent2 || '#7c3aed');
+  document.documentElement.style.setProperty('--page', t.page || '#eef2ff');
+  document.documentElement.style.setProperty('--ink', t.ink || '#18234b');
+  if (state.customBg) {
+    document.documentElement.style.setProperty('--bg-image', `url("${state.customBg}")`);
+    document.body.classList.add('has-custom-bg');
+  } else {
+    document.documentElement.style.setProperty('--bg-image', 'none');
+    document.body.classList.remove('has-custom-bg');
+  }
+}
+
+function renderStageProgress() {
+  const box = $('stageProgressBox');
+  if (!box) return;
+  const lvlWords = WORDS.filter(w => w.level === state.level);
+  const doneInLvl = lvlWords.filter(w => state.known.includes(w.id)).length;
+  const pct = lvlWords.length ? Math.round((doneInLvl / lvlWords.length) * 100) : 100;
+  const rank = getAutoRank(state.level, state.xp, state.known.length);
+  box.innerHTML = `
+    <div class="progress-box">
+      <div class="progress-top">
+        <span>📘 Etap: ${names[state.level - 1]} (${doneInLvl}/${lvlWords.length} so‘z yodlandi)</span>
+        <span>${rank.title}</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <small>Barcha so‘zlarni yodlasangiz avtomatik keyingi bosqichga o‘tasiz (+50 🪙 bonus)!</small>
+    </div>
+  `;
+  if ($('arenaBotLabel')) $('arenaBotLabel').textContent = `BOT • ${rank.title}`;
+  const bProf = getStageBotProfile(state.level, rank);
+  if ($('arenaBotLabel')) $('arenaBotLabel').textContent = `BOT • ${bProf.maxHp} HP`;
+  if ($('botModeSub')) $('botModeSub').textContent = `Etap ${state.level}: ${bProf.maxHp} HP • Zarba ${bProf.atk}`;
+}
+
+function renderDailyQuest() {
+  if (state.quest.date !== todayStr()) {
+    state.quest = { date: todayStr(), words: 0, battles: 0, claimed: false };
+  }
+  const q = state.quest;
+  const done = q.words >= 5 && q.battles >= 1;
+  const box = $('dailyQuestCard');
+  if (!box) return;
+  box.innerHTML = `
+    <div class="quest-box">
+      <b>🎯 Kunlik topshiriq (+100 🪙 token)</b>
+      <div class="quest-row"><span>1. Kamida 5 ta so‘z yodlash/topish</span><b>${Math.min(5, q.words)}/5 ${q.words >= 5 ? '✅' : ''}</b></div>
+      <div class="quest-row"><span>2. Kamida 1 ta jang o‘tkazish</span><b>${Math.min(1, q.battles)}/1 ${q.battles >= 1 ? '✅' : ''}</b></div>
+      ${q.claimed ? '<small style="color:#15803d;font-weight:800">✅ Bugungi mukofot olingan!</small>' : (done ? '<button class="gold" style="width:100%;margin-top:6px" onclick="claimQuest()">🎁 +100 Tokenni olish</button>' : '')}
+    </div>
+  `;
+}
+
+function claimQuest() {
+  if (state.quest.claimed) return;
+  if (state.quest.words >= 5 && state.quest.battles >= 1) {
+    state.quest.claimed = true;
+    state.tokens += 100;
+    Sound.play('win');
+    save();
+  }
+}
+
+function save() {
+  try { localStorage.setItem('ww3', JSON.stringify(state)); } catch {}
+  const rank = getAutoRank(state.level, state.xp, state.known.length);
+  const armorBadge = state.inventory.blackKit > 0 ? '🖤 Qora kit' : (state.inventory.whiteKit > 0 ? '🤍 Oq kit' : '🛡️ Oddiy');
+  $('headerStats').innerHTML = `
+    <span class="stat-pill">🎓 ${names[state.level - 1]}</span>
+    <span class="stat-pill">${rank.title}</span>
+    <span class="stat-pill">🪙 ${state.tokens}</span>
+    <span class="stat-pill">⭐ ${state.xp} XP</span>
+    <span class="stat-pill">📚 ${state.known.length}/${WORDS.length}</span>
+    <span class="stat-pill">${armorBadge}</span>
+    ${state.totemArmed ? '<span class="stat-pill" style="background:#fbbf24;color:#111">🔮 Totem faol (+5 HP)</span>' : ''}
+  `;
+  renderStageProgress();
+  renderDailyQuest();
+}
+applyThemeAndBg();
+save();
+
+fetch('/health').then(r => r.json()).then(d => {
+  if (d && d.ok) {
+    $('srvDot').classList.add('ok');
+    $('srvText').textContent = `Server tayyor • Ochiq xonalar: ${d.rooms || 0}`;
+  }
+}).catch(() => {
+  $('srvText').textContent = 'Oflayn rejim (AI BOT va o‘rganish ishlaydi)';
+});
+
+function shuffle(a) {
+  a = [...a];
+  for (let j = a.length - 1; j > 0; j--) {
+    let k = Math.floor(Math.random() * (j + 1));
+    [a[j], a[k]] = [a[k], a[j]];
+  }
+  return a;
+}
+function eligible() { return WORDS.filter(w => w.level <= state.level); }
+function langs() { return $('dir').value.split(':'); }
+function clear() {
+  clearInterval(timer);
+  timer = null;
+  if (sock) { let s = sock; sock = null; s.close(); }
+}
+function show(t) {
+  clear();
+  $('home').hidden = true;
+  $('panel').hidden = false;
+  $('title').textContent = t;
+  $('content').replaceChildren();
+  $('status').textContent = '';
+}
+function back() {
+  if (['quiz', 'online', 'ai'].includes(mode) && !confirm('Jang yoki mashg‘ulotdan chiqasizmi?')) return;
+  clear();
+  mode = '';
+  $('panel').hidden = true;
+  $('home').hidden = false;
+  save();
+}
+function node(tag, text, parent = $('content')) {
+  let e = document.createElement(tag);
+  e.textContent = text;
+  parent.append(e);
+  return e;
+}
+function btn(text, fn, parent) {
+  let e = node('button', text, parent);
+  e.onclick = fn;
+  return e;
+}
+
+// 1. KARTOCHKALAR (with Auto Stage Advance when all words of current level are memorized)
+function cards() {
+  show('🃏 Kartochkalar — ' + names[state.level - 1]);
+  mode = 'cards';
+  const lvlPool = WORDS.filter(w => w.level === state.level);
+  pool = shuffle(lvlPool.length ? lvlPool : eligible());
+  i = 0;
+  card();
+}
+function card() {
+  let c = $('content'); c.replaceChildren();
+  if (!pool.length) pool = shuffle(eligible());
+  let w = pool[i % pool.length], [a, b] = langs();
+  const lvlWords = WORDS.filter(x => x.level === state.level);
+  const learnedInLvl = lvlWords.filter(x => state.known.includes(x.id)).length;
+
+  node('small', `${names[state.level - 1]} bosqichi: ${learnedInLvl} / ${lvlWords.length} so‘z yodlangan • Mavzu: ${w.topic}`, c);
+  let v = node('div', w[a], c); v.id = 'word';
+  let answer = node('p', '', c); answer.style.fontSize = '22px'; answer.style.fontWeight = '700'; answer.style.textAlign = 'center';
+  let row1 = node('div', '', c); row1.className = 'grid';
+  btn('👁️ Tarjimani ko‘rish', () => answer.textContent = w[b], row1);
+  btn('🔊 Talaffuzni tinglash', () => {
+    if ('speechSynthesis' in window) {
+      let u = new SpeechSynthesisUtterance(w[a]);
+      u.lang = { en: 'en-US', ru: 'ru-RU', uz: 'uz-UZ' }[a];
+      speechSynthesis.speak(u);
+    }
+  }, row1);
+  btn('✅ Bilaman (Yodladim)', () => {
+    if (!state.known.includes(w.id)) {
+      state.known.push(w.id);
+      state.quest.words++;
+      state.xp += 2;
+    }
+    Sound.play('hit');
+    const prevLvl = state.level;
+    checkLevelMasteryAutoAdvance();
+    save();
+    if (state.level > prevLvl) {
+      cards();
+    } else {
+      i = (i + 1) % pool.length;
+      card();
+    }
+  }, c);
+  let nav = node('div', '', c); nav.className = 'grid';
+  btn('← Oldingi', () => { i = (i + pool.length - 1) % pool.length; card(); }, nav);
+  btn('Keyingi →', () => { i = (i + 1) % pool.length; card(); }, nav);
+}
+
+// 2. LUG'AT
+function dictionary() {
+  show('📖 So‘zlar bazasi'); mode = 'dict';
+  let input = node('input', ''); input.placeholder = 'So‘z qidirish (ingliz, o‘zbek yoki rus)...'; input.style.width = '100%';
+  let list = node('div', '');
+  function render() {
+    list.replaceChildren();
+    const res = eligible().filter(w => [w.en, w.uz, w.ru].some(s => s.toLowerCase().includes(input.value.toLowerCase())));
+    node('small', `Topildi: ${res.length} ta so‘z`, list);
+    res.forEach(w => {
+      let p = node('p', `${w.en}  •  ${w.uz}  •  ${w.ru}`, list); p.className = 'dictionary-word-card';
+      p.style.padding = '8px 10px'; p.style.borderBottom = '1px solid #e2e8f0';
+    });
+  }
+  input.oninput = render; render();
+}
+
+// 3. TAYMERLI TEST
+function quiz(isExam = false) {
+  show(isExam ? '🎓 Daraja sinovi' : '⚡ Taymerli test');
+  mode = 'quiz'; examMode = isExam;
+  pool = shuffle(isExam ? WORDS.filter(w => w.level === state.level) : eligible()).slice(0, 20);
+  i = 0; score = 0; question();
+}
+function question() {
+  clearInterval(timer);
+  let c = $('content'); c.replaceChildren(); $('status').textContent = '';
+  if (i >= pool.length) {
+    mode = 'result';
+    state.tests++;
+    state.best = Math.max(state.best, score);
+    state.tokens += score * 2;
+    state.xp += score * 5;
+    Sound.play('win');
+    if (examMode && score >= Math.ceil(pool.length * 0.8) && state.level < 4) {
+      state.level++;
+      state.since = Date.now();
+      node('h3', '🎉 Tabriklaymiz! Yangi daraja ochildi!', c);
+    }
+    checkLevelMasteryAutoAdvance();
+    save();
+    node('h2', `Natija: ${score} / ${pool.length} to‘g‘ri (+${score * 2} 🪙)`, c);
+    btn('Bosh menyu', back, c);
+    return;
+  }
+  locked = false;
+  let w = pool[i], [a, b] = langs();
+  node('small', `Savol ${i + 1}/${pool.length} • Ball: ${score * 10}`);
+  let t = node('p', '');
+  let bar = node('progress', '');
+  let seconds = Number($('seconds').value);
+  bar.max = seconds;
+  let deadline = Date.now() + seconds * 1000;
+  let v = node('div', w[a]); v.id = 'word';
+  let grid = node('div', ''); grid.className = 'grid';
+  let opts = shuffle([w[b], ...shuffle([...new Set(eligible().filter(x => x[a] !== w[a] && x[b] !== w[b]).map(x => x[b]))]).slice(0, 3)]);
+  function done(choice) {
+    if (locked) return;
+    locked = true;
+    clearInterval(timer);
+    let ok = choice === w[b] && Date.now() < deadline;
+    if (ok) {
+      score++;
+      state.quest.words++;
+      if (!state.known.includes(w.id)) state.known.push(w.id);
+      checkLevelMasteryAutoAdvance();
+      Sound.play('hit');
+    } else {
+      Sound.play('wrong');
+    }
+    grid.querySelectorAll('button').forEach(b => b.disabled = true);
+    $('status').textContent = (ok ? '✅ To‘g‘ri! ' : '❌ To‘g‘ri javob: ') + w[b];
+    btn('Keyingi savol →', () => { i++; question(); });
+  }
+  opts.forEach(o => btn(o, () => done(o), grid));
+  function tick() {
+    let n = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    t.textContent = '⏱ ' + n + ' soniya';
+    bar.value = n;
+    if (!n) done(null);
+  }
+  timer = setInterval(tick, 100); tick();
+}
+
+function exam() {
+  show('🎓 Daraja sinovi'); mode = 'exam';
+  let days = Math.floor((Date.now() - state.since) / 86400000);
+  node('p', `Hozirgi daraja: ${names[state.level - 1]}. O‘tgan kunlar: ${days}/90. Keyingi daraja uchun 80% to‘g‘ri javob kerak.`);
+  if (state.level < 4) {
+    btn('🚀 Sinovni boshlash', () => quiz(true));
+  } else {
+    node('p', '👑 Siz eng yuqori (Upper Intermediate) darajadasiz!');
+  }
+}
+
+function results() {
+  show('📈 Natijalar va Statistika'); mode = 'results';
+  const rank = getAutoRank(state.level, state.xp, state.known.length);
+  wallet();
+  node('p', `🎓 Etap: ${names[state.level - 1]} • Avto-Rank: ${rank.title}`);
+  node('p', `📚 Yodlangan so‘zlar: ${state.known.length} / ${WORDS.length}`);
+  node('p', `⚡ Bajarilgan testlar: ${state.tests} (Eng yaxshi: ${state.best}/20)`);
+  node('p', `⚔️ Jami janglar: ${state.battles} • 🏆 G‘alabalar: ${state.wins}`);
+}
+
+function wallet(parent = $('content')) {
+  let w = node('div', '', parent);
+  w.className = 'wallet';
+  w.innerHTML = `<span>🪙 ${state.tokens} token</span><span>⭐ ${state.xp} XP</span>`;
+  return w;
+}
+
+// 4. KUNLIK BARABAN (Colored wheel with visual items + labels)
+function dailyWheel() {
+  show('🎡 Kunlik mukofot barabani'); mode = 'wheel'; wallet();
+  let today = todayStr();
+
+  const wrap = node('div', '', $('content')); wrap.className = 'wheel-wrap';
+  node('div', '▼', wrap).className = 'wheel-pointer';
+  const wheel = node('div', '', wrap); wheel.className = 'wheel'; wheel.id = 'dailyWheelGraphic';
+
+  const slices = [
+    { angle: 48,  icon: '🖤', text: 'Qora kit', color: '#111827' },
+    { angle: 156, icon: '🤍', text: 'Oq kit', color: '#334155' },
+    { angle: 252, icon: '🪙', text: '300 token', color: '#92400e' },
+    { angle: 315, icon: '💰', text: '500 token', color: '#991b1b' },
+    { angle: 351, icon: '🔮', text: 'Totem', color: '#4c1d95' }
+  ];
+
+  slices.forEach(sl => {
+    const item = document.createElement('div');
+    item.className = 'wheel-item';
+    item.style.transform = `rotate(${sl.angle - 90}deg) translate(92px) rotate(${90 - sl.angle}deg)`;
+    item.innerHTML = `<div class="w-badge" style="background:${sl.color}cc"><span>${sl.icon}</span><span>${sl.text}</span></div>`;
+    wheel.append(item);
+  });
+
+  node('div', 'SPIN<br>ARENA', wrap).className = 'wheel-center';
+
+  const legend = node('div', '', $('content')); legend.className = 'wheel-legend';
+  [
+    ['#111827', '🖤 Qora bronya kit (27%)'],
+    ['#cbd5e1', '🤍 Oq bronya kit (33%)'],
+    ['#f59e0b', '🪙 300 Token (20%)'],
+    ['#ef4444', '💰 500 Token (15%)'],
+    ['#7c3aed', '🔮 Noyob Totem (5%)']
+  ].forEach(([col, lbl]) => {
+    const chip = document.createElement('div');
+    chip.className = 'legend-chip';
+    chip.innerHTML = `<span style="width:14px;height:14px;border-radius:4px;background:${col};display:inline-block;border:1px solid #0003"></span><span>${lbl}</span>`;
+    legend.append(chip);
+  });
+
+  let spin = btn(state.wheelDate === today ? '✅ Bugungi aylantirish ishlatildi' : '🎡 Barabanni aylantirish', () => {
+    if (state.wheelDate === today) { $('status').textContent = 'Bugun barabanni aylantirib bo‘lgansiz.'; return; }
+    spin.disabled = true;
+    state.wheelDate = today;
+    Sound.play('power');
+    let r = Math.random() * 100, prize;
+    if (r < 27) { state.inventory.blackKit = (state.inventory.blackKit || 0) + 1; prize = '🖤 Qora kit — 4/4 bronya komplekti (+10 XP & -50% zarar)'; }
+    else if (r < 60) { state.inventory.whiteKit = (state.inventory.whiteKit || 0) + 1; prize = '🤍 Oq kit — 4/4 bronya komplekti (-50% zarar)'; }
+    else if (r < 80) { state.tokens += 300; prize = '🪙 300 token'; }
+    else if (r < 95) { state.tokens += 500; prize = '🪙 500 token'; }
+    else { state.inventory.totem = (state.inventory.totem || 0) + 1; prize = '🔮 TOTEM — noyob buyum (+5 HP)'; }
+    let extra = 1080 + Math.floor(Math.random() * 5) * 360;
+    wheel.style.transform = `rotate(${extra}deg)`;
+    setTimeout(() => {
+      Sound.play('win');
+      save();
+      $('status').textContent = '🎉 Yutuq: ' + prize;
+      node('div', '🎉 ' + prize, $('content')).className = 'loot-card';
+      spin.textContent = '✅ Bugungi aylantirish ishlatildi';
+      if (prize.startsWith('🔮')) {
+        if (confirm('🔮 Totem yutdingiz! Uni keyingi jang uchun hozir faollashtirasizmi? (+5 HP)')) {
+          state.inventory.totem = Math.max(0, state.inventory.totem - 1);
+          state.totemArmed = true;
+          save();
+        }
+      }
+    }, 2850);
+  }, $('content'));
+  if (state.wheelDate === today) spin.disabled = true;
+  btn('🎒 Inventarga o‘tish', inventory);
+}
+
+// 5. MAGAZIN (Qora kit = 90 token, Oq kit = 70 token)
+function shop() {
+  show('🛒 War Word Magazin'); mode = 'shop'; wallet();
+  let items = [
+    ['blackKit', '🖤 Qora bronya kit (4/4)', 'Keladigan zararni 2x kamaytiradi va har to‘g‘ri javobga +10 XP beradi', 90],
+    ['whiteKit', '🤍 Oq bronya kit (4/4)', 'Jangda keladigan zararni 2 baravar kamaytiradi (-50% zarar)', 70],
+    ['strength', '💪 Sila zarbasi', 'Jangda raqib jonidan darhol 20 HP (bronyaga 10 HP) oladi', 40],
+    ['double', '✨ 2× Token', 'Keyingi g‘alaba mukofotini 2 baravar oshiradi', 20],
+    ['life', '❤️ Jon damlamasi', 'Jang vaqtida jonni 150 HP gacha tiklaydi', 60]
+  ];
+  items.forEach(([id, title, desc, price]) => {
+    let card = node('div', '', $('content')); card.className = 'shop-item';
+    node('h3', `${title} — ${price} 🪙`, card);
+    node('p', desc, card);
+    btn('Sotib olish', () => {
+      if (state.tokens < price) { Sound.play('wrong'); $('status').textContent = 'Token yetarli emas!'; return; }
+      state.tokens -= price;
+      state.inventory[id] = (state.inventory[id] || 0) + 1;
+      Sound.play('power');
+      save(); shop();
+      $('status').textContent = `✅ ${title} sotib olindi!`;
+    }, card);
+  });
+  btn('🎒 Inventarni ochish', inventory);
+}
+
+// 6. INVENTAR
+function inventory() {
+  show('🎒 Inventar va Bronya'); mode = 'inventory'; wallet();
+  let items = [
+    ['blackKit', '🖤 Qora kit (4/4)', 'Zararni 2x kamaytiradi va bonus XP beradi (Magazin: 90 🪙)'],
+    ['whiteKit', '🤍 Oq kit (4/4)', 'Zararni 2x kamaytiradi (Magazin: 70 🪙)'],
+    ['strength', '💪 Sila', 'Raqibdan 20 HP kamaytiradi (AI va Online)'],
+    ['double', '✨ 2× Token', 'Keyingi g‘alaba tokenini 2 baravar qiladi'],
+    ['life', '❤️ Jon damlamasi', 'Jonni 150 HP gacha to‘ldiradi'],
+    ['totem', '🔮 Totem', 'Barabandan tushadi: jang boshida +5 HP (105 HP gacha)']
+  ];
+  items.forEach(([id, label, desc]) => {
+    let row = node('div', '', $('content')); row.className = 'inventory-card';
+    let info = node('div', '', row);
+    node('b', label, info);
+    node('small', desc, info);
+    node('b', id === 'blackKit' || id === 'whiteKit' ? ((state.inventory[id] || 0) > 0 ? `✅ 4/4 (×${state.inventory[id]})` : '0/4') : '× ' + (state.inventory[id] || 0), row);
+  });
+  if (state.inventory.totem > 0 && !state.totemArmed) {
+    btn('🔮 Totemni keyingi jang uchun faollashtirish (+5 HP)', () => {
+      state.inventory.totem--;
+      state.totemArmed = true;
+      Sound.play('power');
+      save(); inventory();
+      $('status').textContent = '🔮 Totem faollashtirildi!';
+    });
+  }
+  btn('🎡 Kunlik baraban', dailyWheel);
+  btn('🛒 Magazin', shop);
+}
+
+// 7. SOZLAMALAR (Custom Background Image Upload + Color Themes)
+function settings() {
+  show('⚙️ Sozlamalar, Ranglar va Orqa Fon'); mode = 'settings';
+
+  // Custom Background Photo Section
+  let bgWrap = node('div', '', $('content')); bgWrap.className = 'settings-row';
+  node('b', '🖼️ Shaxsiy orqa fon rasmi (Galereyadan rasm tanlash)', bgWrap);
+  let prev = node('div', state.customBg ? 'Tanlangan rasm faol' : 'Hozircha rasm tanlanmagan', bgWrap);
+  prev.className = 'bg-preview';
+  if (state.customBg) prev.style.backgroundImage = `url("${state.customBg}")`;
+
+  let fileInp = document.createElement('input');
+  fileInp.type = 'file';
+  fileInp.accept = 'image/*';
+  fileInp.style.width = '100%';
+  fileInp.onchange = () => {
+    const file = fileInp.files && fileInp.files[0];
+    if (!file) return;
+    if (file.size > 4 * 1024 * 1024) {
+      $('status').textContent = 'Rasm hajmi 4 MB dan kichik bo‘lsin!';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        // Compress slightly into data URL so localStorage handles it smoothly
+        const canvas = document.createElement('canvas');
+        const maxW = 1280;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        state.customBg = canvas.toDataURL('image/jpeg', 0.82);
+        Sound.play('power');
+        save();
+        applyThemeAndBg();
+        settings();
+        $('status').textContent = '✅ Orqa fon rasmi o‘rnatildi!';
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  };
+  bgWrap.append(fileInp);
+
+  if (state.customBg) {
+    let rem = btn('🗑️ Rasmni olib tashlash (Oddiy fonga qaytish)', () => {
+      state.customBg = '';
+      save();
+      applyThemeAndBg();
+      settings();
+      $('status').textContent = 'Orqa fon rasmi tozalandi.';
+    }, bgWrap);
+    rem.className = 'danger';
+  }
+
+  // Color Presets
+  let presets = [
+    ['🌌 Binafsha', '#4338ca', '#7c3aed', '#eef2ff', '#18234b'],
+    ['🌊 Okean', '#0369a1', '#0891b2', '#ecfeff', '#082f49'],
+    ['🌲 Yashil', '#15803d', '#65a30d', '#f0fdf4', '#14532d'],
+    ['🌅 Olov', '#c2410c', '#e11d48', '#fff7ed', '#431407'],
+    ['🌑 Tungi', '#334155', '#64748b', '#0f172a', '#f8fafc']
+  ];
+  let wrap = node('div', '', $('content')); wrap.className = 'settings-row';
+  node('b', '🎨 Tayyor rang mavzulari', wrap);
+  let sw = node('div', '', wrap); sw.className = 'swatches';
+  presets.forEach(([name, a, b, bg, ink]) => {
+    let x = btn('', () => { state.theme = { accent: a, accent2: b, page: bg, ink }; save(); applyThemeAndBg(); settings(); }, sw);
+    x.title = name; x.style.background = `linear-gradient(135deg,${a},${b})`;
+  });
+  btn('Standart ranglarga qaytarish', () => { state.theme = { accent: '#4338ca', accent2: '#7c3aed', page: '#eef2ff', ink: '#18234b' }; save(); applyThemeAndBg(); settings(); });
+}
+
+// 8. AI BOT BATTLE (STAGE-SCALED BOT STATS + AUTO-RANK)
+function getStageBotProfile(stageLvl, autoRank) {
+  const lvl = Math.min(4, Math.max(1, Number(stageLvl) || 1));
+  const stageProfiles = {
+    1: { maxHp: 85,  atk: 8,  chance: 0.56, min: 4200, max: 6500, label: 'Etap 1 • Beginner Bot' },
+    2: { maxHp: 115, atk: 12, chance: 0.69, min: 3000, max: 5000, label: 'Etap 2 • Elementary Bot' },
+    3: { maxHp: 150, atk: 16, chance: 0.81, min: 2000, max: 3600, label: 'Etap 3 • Intermediate Bot' },
+    4: { maxHp: 195, atk: 22, chance: 0.90, min: 1200, max: 2500, label: 'Etap 4 • Master Bot' }
+  };
+  const prof = stageProfiles[lvl];
+  return {
+    ...prof,
+    diff: autoRank.diff,
+    rankTitle: `${autoRank.title} • ${prof.label}`
+  };
+}
+
+let bot = { hp: 85, maxHp: 85, atk: 8, chance: 0.56, minDelay: 4200, maxDelay: 6500, playerHp: 100, playerMaxHp: 100, answered: false, botAnswered: false, step: 0, total: 12, score: 0, botScore: 0, combo: 0, difficulty: 'easy', rankTitle: '🟢 Bronze I (Beginner)', usedHeal: false, pauseUntil: 0, name: 'Jangchi' };
+
+function battleItemBar(parent, healFn) {
+  let bar = node('div', '', parent); bar.className = 'battle-items';
+  if (state.inventory.life > 0) btn('❤️ Jon damlamasi ×' + state.inventory.life, healFn, bar);
+  if (state.inventory.double > 0 && !state.doubleArmed) {
+    btn('✨ 2× Token ×' + state.inventory.double, () => {
+      state.inventory.double--; state.doubleArmed = true; Sound.play('power'); save();
+      $('status').textContent = '✨ 2× Token keyingi g‘alaba uchun faollashtirildi!';
+    }, bar);
+  }
+  if (state.inventory.strength > 0) {
+    btn('💪 Sila (-20 HP) ×' + state.inventory.strength, () => {
+      state.inventory.strength--;
+      bot.hp = Math.max(0, bot.hp - 20);
+      Sound.play('combo');
+      save();
+      $('status').textContent = '💪 Sila ishlatildi: AI BOT dan 20 HP ketdi!';
+      aiRoundRenderHud();
+      if (bot.hp <= 0) {
+        bot.step = bot.total;
+        setTimeout(() => { if (mode === 'ai') endAIBattle(); }, 450);
+      }
+    }, bar);
+  }
+  return bar;
+}
+
+function aiBattle() {
+  show('🤖 AI BOT — Etapga Mos Jang Arenasi'); mode = 'ai-setup';
+  const autoRank = getAutoRank(state.level, state.xp, state.known.length);
+  const prof = getStageBotProfile(state.level, autoRank);
+
+  let banner = node('div', '', $('content')); banner.className = 'bot-banner';
+  node('div', '🤖', banner).className = 'bot-avatar';
+  let btxt = node('div', '', banner);
+  node('b', `AI BOT • ${prof.rankTitle}`, btxt);
+  node('p', `Etap ${state.level} (${names[state.level - 1]}) ko‘rsatkichlari: Bot HP = ${prof.maxHp} ❤️ • Zarba = ${prof.atk} ⚔️ • Aniqlik = ${Math.round(prof.chance * 100)}% • Tezlik = ${(prof.min / 1000).toFixed(1)}–${(prof.max / 1000).toFixed(1)}s`, btxt);
+
+  let nm = node('input', ''); nm.placeholder = 'Jangchi ismingiz'; nm.style.width = '100%';
+  btn(`⚔️ Jangni boshlash (${prof.label})`, () => {
+    bot.difficulty = prof.diff;
+    bot.rankTitle = prof.rankTitle;
+    bot.maxHp = prof.maxHp;
+    bot.hp = prof.maxHp;
+    bot.atk = prof.atk;
+    bot.chance = prof.chance;
+    bot.minDelay = prof.min;
+    bot.maxDelay = prof.max;
+    bot.name = nm.value.trim() || 'Jangchi';
+    if ($('arenaPlayerLabel')) $('arenaPlayerLabel').textContent = bot.name.toUpperCase();
+    startAIBattle();
+  }, $('content'));
+}
+
+function startAIBattle() {
+  mode = 'ai';
+  const autoRank = getAutoRank(state.level, state.xp, state.known.length);
+  const prof = getStageBotProfile(state.level, autoRank);
+  bot.pauseUntil = 0;
+  bot.maxHp = prof.maxHp;
+  bot.hp = prof.maxHp;
+  bot.atk = prof.atk;
+  bot.chance = prof.chance;
+  bot.minDelay = prof.min;
+  bot.maxDelay = prof.max;
+  bot.rankTitle = prof.rankTitle;
+  bot.difficulty = prof.diff;
+  bot.playerMaxHp = state.totemArmed ? 105 : 100;
+  bot.playerHp = state.totemArmed ? 105 : 100;
+  if (state.totemArmed) Sound.play('power');
+  state.totemArmed = false;
+  save();
+  bot.step = 0; bot.score = 0; bot.botScore = 0; bot.combo = 0; bot.usedHeal = false; bot.total = 12;
+  aiRound();
+}
+
+let aiRoundRenderHud = () => {};
+
+function aiRound() {
+  clearInterval(timer);
+  let c = $('content'); c.replaceChildren();
+  if (bot.step >= bot.total || bot.hp <= 0 || bot.playerHp <= 0) return endAIBattle();
+  let [a, b] = langs();
+  let w = shuffle(eligible().filter(x => x[a] && x[b]))[0];
+  let opts = shuffle([w[b], ...shuffle([...new Set(eligible().filter(x => x[a] !== w[a] && x[b] !== w[b]).map(x => x[b]))]).slice(0, 3)]);
+  bot.answered = false; bot.botAnswered = false;
+
+  const playerRank = getAutoRank(state.level, state.xp, state.known.length);
+
+  let hud = node('div', '', c); hud.className = 'battle-hud';
+  let arena = node('div', '', c); arena.className = 'arena3d';
+  const armorIcon = state.inventory.blackKit > 0 ? '🖤 Qora kit' : (state.inventory.whiteKit > 0 ? '🤍 Oq kit' : '');
+  const p3d = node('div', '', arena); p3d.className = 'fighter3d player'; p3d.innerHTML = `🧙‍♂️<small>${bot.name} • ${playerRank.title.split(' ')[0]} ${armorIcon}</small>`;
+  node('div', '⚔️', arena).style.fontSize = '34px';
+  const e3d = node('div', '', arena); e3d.className = 'fighter3d enemy'; e3d.innerHTML = `🤖<small>${bot.rankTitle} (Zarba: ${bot.atk})</small>`;
+
+  function fighter(name, rankLabel, hp, maxH, you) {
+    let f = node('div', '', hud); f.className = 'fighter' + (you ? ' you-card' : '');
+    let title = node('b', name + (you ? ' (Siz)' : ''), f);
+    if (you && bot.combo >= 2) {
+      let cb = node('span', `🔥 ${bot.combo}x`, title); cb.className = 'combo-badge';
+    }
+    let rk = node('div', rankLabel, f); rk.style.fontSize = '12px'; rk.style.fontWeight = '700'; rk.style.color = '#93c5fd';
+    let lab = node('div', `${hp} / ${maxH} ❤️`, f); lab.className = 'hp-label';
+    let bar = node('div', '', f); bar.className = 'hp';
+    let fill = node('i', '', bar); fill.style.width = Math.min(100, (hp / maxH) * 100) + '%';
+    if (hp <= Math.ceil(maxH * 0.3)) fill.style.background = '#dc2626';
+    return { f, lab, fill };
+  }
+  let me = fighter(bot.name, playerRank.title, bot.playerHp, bot.playerMaxHp, true);
+  let enemy = fighter('🤖 AI BOT', `${bot.rankTitle} • ⚔️ ${bot.atk}`, bot.hp, bot.maxHp, false);
+
+  aiRoundRenderHud = () => {
+    me.lab.textContent = `${bot.playerHp} / ${bot.playerMaxHp} ❤️`;
+    me.fill.style.width = Math.min(100, (bot.playerHp / bot.playerMaxHp) * 100) + '%';
+    enemy.lab.textContent = `${bot.hp} / ${bot.maxHp} ❤️`;
+    enemy.fill.style.width = Math.min(100, (bot.hp / bot.maxHp) * 100) + '%';
+  };
+
+  battleItemBar(c, () => {
+    if (state.inventory.life <= 0 || bot.playerHp >= 150) return;
+    state.inventory.life--;
+    bot.playerMaxHp = 150;
+    bot.playerHp = 150;
+    Sound.play('power');
+    save();
+    aiRoundRenderHud();
+    $('status').textContent = '❤️ Jon damlamasi ichildi: 150 HP!';
+  });
+
+  node('small', `Raund ${bot.step + 1}/${bot.total} • Siz: ${bot.score} • Bot: ${bot.botScore} • Kombo: ${bot.combo}x`, c);
+  let q = node('h2', w[a], c); q.id = 'word';
+  let g = node('div', '', c); g.className = 'grid';
+  let seconds = Number($('seconds').value), deadline = Date.now() + seconds * 1000, t = node('p', '', c);
+
+  let botCorrect = Math.random() < bot.chance;
+  let botDelay = bot.minDelay + Math.random() * (bot.maxDelay - bot.minDelay);
+  let botTimer = setTimeout(() => {
+    if (mode !== 'ai' || bot.botAnswered) return;
+    bot.botAnswered = true;
+    if (botCorrect) {
+      bot.botScore += bot.atk;
+      const dmg = (state.inventory.blackKit > 0 || state.inventory.whiteKit > 0) ? Math.ceil(bot.atk / 2) : bot.atk;
+      bot.playerHp = Math.max(0, bot.playerHp - dmg);
+      me.f.classList.add('hit');
+      setTimeout(() => me.f.classList.remove('hit'), 380);
+      if (!bot.answered) {
+        $('status').textContent = `🤖 AI BOT to‘g‘ri javob berdi (-${dmg} HP)! Tezroq javob bering!`;
+      }
+    } else if (!bot.answered) {
+      $('status').textContent = `🤖 AI BOT adashdi va xato javob berdi!`;
+    }
+    const healThreshold = Math.ceil(bot.maxHp * 0.32);
+    if (bot.hp > 0 && bot.hp <= healThreshold && !bot.usedHeal && state.level >= 3) {
+      const healAmt = state.level === 4 ? 30 : 20;
+      bot.hp = Math.min(bot.maxHp, bot.hp + healAmt);
+      bot.usedHeal = true;
+      $('status').textContent = `🤖 AI BOT jon damlamasini ishlatdi (+${healAmt} HP)!`;
+    }
+    aiRoundRenderHud();
+    if (bot.playerHp <= 0 || bot.answered) resolveRound();
+  }, Math.min(botDelay, seconds * 1000));
+
+  function finishPlayer(choice) {
+    if (bot.answered) return;
+    bot.answered = true;
+    let ok = choice === w[b] && Date.now() < deadline;
+    if (ok) {
+      bot.combo++;
+      state.quest.words++;
+      if (!state.known.includes(w.id)) state.known.push(w.id);
+      const comboDmg = bot.combo >= 3 ? 15 : 10;
+      bot.score += comboDmg;
+      bot.hp = Math.max(0, bot.hp - comboDmg);
+      if (state.inventory.blackKit > 0) state.xp += 10;
+      enemy.f.classList.add('hit');
+      setTimeout(() => enemy.f.classList.remove('hit'), 380);
+      Sound.play(bot.combo >= 3 ? 'combo' : 'hit');
+      $('status').textContent = bot.combo >= 3 ? `🔥 ${bot.combo}x KOMBO! Botdan ${comboDmg} HP ketdi!` : `✅ To‘g‘ri! Botdan 10 HP ketdi.`;
+    } else {
+      bot.combo = 0;
+      bot.pauseUntil = Date.now() + 3000;
+      state.xp = Math.max(0, state.xp - 5);
+      Sound.play('wrong');
+      save();
+      $('status').textContent = `❌ Noto‘g‘ri (-5 XP). 3 soniya kutish... To‘g‘ri javob: ${w[b]}`;
+      setTimeout(() => { if (mode === 'ai' && (bot.botAnswered || bot.hp <= 0)) resolveRound(); }, 3000);
+    }
+    g.querySelectorAll('button').forEach(x => x.disabled = true);
+    aiRoundRenderHud();
+    if (ok && (bot.botAnswered || bot.hp <= 0)) resolveRound();
+  }
+
+  opts.forEach(o => btn(o, () => finishPlayer(o), g));
+
+  function resolveRound() {
+    if (bot.pauseUntil && Date.now() < bot.pauseUntil) {
+      setTimeout(resolveRound, bot.pauseUntil - Date.now());
+      return;
+    }
+    clearTimeout(botTimer);
+    clearInterval(timer);
+    if (bot.hp <= 0 || bot.playerHp <= 0) {
+      bot.step = bot.total;
+      return endAIBattle();
+    }
+    bot.step++;
+    setTimeout(() => { if (mode === 'ai') aiRound(); }, 900);
+  }
+
+  timer = setInterval(() => {
+    let n = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    t.textContent = '⏱ ' + n + ' soniya';
+    if (!n) {
+      clearInterval(timer);
+      if (!bot.answered) finishPlayer(null);
+      if (!bot.botAnswered) {
+        clearTimeout(botTimer);
+        bot.botAnswered = true;
+        if (botCorrect) {
+          const dmg = (state.inventory.blackKit > 0 || state.inventory.whiteKit > 0) ? Math.ceil(bot.atk / 2) : bot.atk;
+          bot.playerHp = Math.max(0, bot.playerHp - dmg);
+          aiRoundRenderHud();
+        }
+      }
+      if (bot.botAnswered && bot.answered) resolveRound();
+    }
+  }, 100);
+}
+
+function endAIBattle() {
+  clearInterval(timer);
+  mode = 'ai-result';
+  let won = bot.hp <= 0 || (bot.playerHp > 0 && bot.playerHp >= bot.hp);
+  let c = $('content'); c.replaceChildren();
+  node('h2', won ? `🏆 ${bot.rankTitle} ustidan g‘alaba!` : `🤖 ${bot.rankTitle} g‘olib bo‘ldi`, c);
+  node('p', `Siz: ${bot.playerHp} HP • Bot: ${bot.hp} / ${bot.maxHp} HP`, c);
+  node('p', `Ballar: ${bot.score} — ${bot.botScore}`, c);
+  state.quest.battles++;
+  if (won) {
+    Sound.play('win');
+    let stageBonus = (state.level - 1) * 5;
+    let reward = (state.doubleArmed ? 40 : 20) + stageBonus;
+    state.doubleArmed = false;
+    state.tokens += reward;
+    state.xp += 30 + stageBonus;
+    state.wins++;
+    node('h3', `+${reward} 🪙 token • +${30 + stageBonus} ⭐ XP`, c);
+  } else {
+    Sound.play('wrong');
+    state.doubleArmed = false;
+    node('p', 'Keyingi safar albatta g‘alaba qozonasiz!', c);
+  }
+  state.battles++;
+  checkLevelMasteryAutoAdvance();
+  save(); wallet(c);
+  btn('⚔️ Yana jang', aiBattle, c);
+  btn('🏠 Bosh menyu', back, c);
+}
+
+// 9. ONLINE MULTIPLAYER
+function online() {
+  show('🏆 Online Multiplayer Arena'); mode = 'online';
+  if (location.protocol === 'file:') {
+    node('p', 'Online jang uchun serverni ishga tushiring: npm install va npm start.');
+    return;
+  }
+  let name = node('input', ''); name.placeholder = 'Jangchi ismingiz'; name.style.width = '100%';
+  let code = node('input', ''); code.placeholder = 'Xona kodi (masalan: uzb1)'; code.style.width = '100%';
+  let dir = node('select', ''); dir.innerHTML = $('dir').innerHTML; dir.value = $('dir').value; dir.style.width = '100%';
+
+  function joinRoom(roomCode) {
+    if (sock) return;
+    const finalCode = (roomCode || code.value || '').trim().toLowerCase();
+    if (!finalCode) { $('status').textContent = 'Xona kodini kiriting!'; return; }
+    let s = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host);
+    sock = s;
+    const myArmor = state.inventory.blackKit > 0 ? 'black' : (state.inventory.whiteKit > 0 ? 'white' : 'none');
+    s.onopen = () => s.send(JSON.stringify({
+      type: 'join',
+      name: name.value,
+      code: finalCode,
+      dir: dir.value,
+      seconds: Number($('seconds').value),
+      armor: myArmor
+    }));
+    s.onclose = () => {
+      if (sock === s) { sock = null; clearInterval(timer); $('status').textContent = 'Aloqa uzildi.'; }
+    };
+    s.onmessage = e => {
+      if (sock !== s) return;
+      let m = JSON.parse(e.data), c = $('content');
+      if (m.type === 'error') { $('status').textContent = m.text; s.close(); }
+      if (m.type === 'lobby') {
+        c.replaceChildren();
+        node('h3', `Xona kodi: ${m.code.toUpperCase()} (${m.dir})`, c);
+        node('p', 'Xonadagi jangchilar:', c);
+        m.names.forEach(pObj => {
+          const arm = pObj.armor === 'black' ? ' 🖤 Qora kit' : (pObj.armor === 'white' ? ' 🤍 Oq kit' : '');
+          node('p', '⚔️ ' + pObj.name + arm, c);
+        });
+        if (m.host && m.names.length >= 2) {
+          btn('🚀 Jangni boshlash', () => s.send(JSON.stringify({ type: 'start' })), c);
+        }
+        $('status').textContent = 'Do‘stingizga xona kodini bering (2–8 o‘yinchi).' + (state.totemArmed ? ' 🔮 Totem tayyor!' : '');
+      }
+      if (m.type === 'battle_state') {
+        if (m.log) $('status').textContent = m.log;
+        let hud = c.querySelector('.battle-hud');
+        if (!hud) { hud = node('div', '', c); hud.className = 'battle-hud'; }
+        hud.replaceChildren();
+        m.players.forEach(p => {
+          let f = node('div', '', hud); f.className = 'fighter' + (p.hit ? ' hit' : '') + (p.you ? ' you-card' : '');
+          let title = node('b', p.name + (p.you ? ' (Siz)' : ''), f);
+          if (p.combo >= 3) { let cb = node('span', `🔥 ${p.combo}x`, title); cb.className = 'combo-badge'; }
+          if (p.armor === 'black') { let at = node('div', '🖤 Qora kit', f); at.className = 'armor-tag armor-black'; }
+          if (p.armor === 'white') { let at = node('div', '🤍 Oq kit', f); at.className = 'armor-tag armor-white'; }
+          node('div', `${p.hp} / ${p.maxHp || 100} ❤️ • ${p.score} ball`, f);
+          let bar = node('div', '', f); bar.className = 'hp';
+          let fill = node('i', '', bar); fill.style.width = Math.min(100, Math.max(0, (p.hp / (p.maxHp || 100)) * 100)) + '%';
+          if (p.hp <= 30) fill.style.background = '#dc2626';
+
+          if (p.you) {
+            let itemsDiv = node('div', '', f); itemsDiv.className = 'battle-items';
+            if (state.inventory.life > 0 && p.hp < 150) {
+              let heal = btn('❤️ 150 HP ×' + state.inventory.life, () => { heal.disabled = true; s.send(JSON.stringify({ type: 'use_life' })); }, itemsDiv);
+            }
+            if (state.inventory.strength > 0) {
+              let sb = btn('💪 Sila (-20 HP) ×' + state.inventory.strength, () => {
+                sb.disabled = true; state.inventory.strength--; save();
+                s.send(JSON.stringify({ type: 'use_strength' }));
+              }, itemsDiv);
+            }
+            if (state.inventory.double > 0 && !state.doubleArmed) {
+              btn('✨ 2× Token ×' + state.inventory.double, () => {
+                state.inventory.double--; state.doubleArmed = true; save();
+                $('status').textContent = '2× Token faollashtirildi!';
+              }, itemsDiv);
+            }
+            if (state.totemArmed) {
+              let tb = btn('🔮 Totem (+5 HP)', () => { tb.disabled = true; s.send(JSON.stringify({ type: 'use_totem' })); }, itemsDiv);
+            }
+          }
+        });
+      }
+      if (m.type === 'question') {
+        clearInterval(timer);
+        let hud = c.querySelector('.battle-hud');
+        c.replaceChildren();
+        if (hud) c.append(hud);
+        node('small', `Savol ${m.step + 1}/${m.total} • 3x Kombo = +5 bonus zarar!`, c);
+        let t = node('p', '', c);
+        let qBox = node('h2', m.q, c); qBox.id = 'word';
+        let g = node('div', '', c); g.className = 'grid';
+        m.opts.forEach(o => btn(o, () => {
+          g.querySelectorAll('button').forEach(b => b.disabled = true);
+          s.send(JSON.stringify({ type: 'answer', step: m.step, choice: o }));
+        }, g));
+        let deadline = Date.now() + m.seconds * 1000;
+        timer = setInterval(() => {
+          let n = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+          t.textContent = '⏱ ' + n + ' soniya';
+          if (!n) { clearInterval(timer); g.querySelectorAll('button').forEach(b => b.disabled = true); }
+        }, 100);
+      }
+      if (m.type === 'totem_used') { state.totemArmed = false; Sound.play('power'); save(); }
+      if (m.type === 'life_used') { state.inventory.life = Math.max(0, state.inventory.life - 1); Sound.play('power'); save(); }
+      if (m.type === 'strength_used') { Sound.play('combo'); }
+      if (m.type === 'accepted') {
+        if (m.damage > 0) { state.quest.words++; Sound.play(m.combo >= 3 ? 'combo' : 'hit'); }
+        else Sound.play('wrong');
+        $('status').textContent = `Ball: ${m.score} • Kombo: ${m.combo || 0}x`;
+      }
+      if (m.type === 'feedback') {
+        $('status').textContent = 'To‘g‘ri javob: ' + m.correct;
+        c.querySelectorAll('.grid button').forEach(b => b.disabled = true);
+      }
+      if (m.type === 'end') {
+        clearInterval(timer);
+        c.replaceChildren();
+        mode = 'result';
+        state.battles++;
+        state.quest.battles++;
+        let won = !!m.winner;
+        if (won) {
+          Sound.play('win');
+          state.wins++;
+          let reward = 25;
+          if (state.doubleArmed) { reward *= 2; state.doubleArmed = false; }
+          state.tokens += reward;
+          state.xp += 40;
+          node('h2', `🏆 G‘alaba! +${reward} 🪙 token • +40 XP`, c);
+        } else {
+          Sound.play('wrong');
+          node('h2', 'Jang yakunlandi', c);
+        }
+        save(); wallet(c);
+        m.ranking.forEach((p, j) => node('p', `${j + 1}. ${p.name} — ${p.score} ball (${p.hp} HP)`, c));
+        sock = null; s.close();
+        btn('🏠 Bosh menyu', back, c);
+      }
+    };
+  }
+
+  btn('🚪 Xonaga kirish / Yaratish', () => joinRoom(), $('content'));
+
+  let roomsBox = node('div', '', $('content'));
+  roomsBox.style.marginTop = '16px';
+  fetch('/api/rooms').then(r => r.json()).then(d => {
+    if (d && d.rooms && d.rooms.length) {
+      node('b', '🟢 Ochiq xonalar (1 bosishda qo‘shiling):', roomsBox);
+      d.rooms.forEach(rm => {
+        let rc = node('div', '', roomsBox); rc.className = 'room-card';
+        node('span', `🔑 ${rm.code.toUpperCase()} • Host: ${rm.host} (${rm.players}/8)`, rc);
+        btn('Qo‘shilish', () => joinRoom(rm.code), rc);
+      });
+    }
+  }).catch(() => {});
+}
+
+// =========================================================================
+// V6: RANK RISES TOGETHER WITH STAGE (ETAP)
+// =========================================================================
+const STAGE_RANKS = [
+  { title: '🟢 Bronze I (Beginner)', diff: 'easy' },
+  { title: '🔵 Gold II (Elementary)', diff: 'normal' },
+  { title: '🟣 Platinum III (Intermediate)', diff: 'hard' },
+  { title: '👑 Grandmaster IV (Upper Intermediate)', diff: 'master' }
+];
+
+function getAutoRank(lvl, xpVal, knownCount) {
+  const safeLvl = Math.min(4, Math.max(1, Number(lvl) || 1));
+  const base = STAGE_RANKS[safeLvl - 1];
+  const bonus = Math.floor((Number(xpVal) || 0) / 150) + Math.floor((Number(knownCount) || 0) / 40);
+  if (safeLvl === 1 && bonus >= 1) return { title: '🟢 Bronze II (Beginner+)', diff: 'easy' };
+  if (safeLvl === 2 && bonus >= 1) return { title: '🔵 Gold III (Elementary+)', diff: 'normal' };
+  if (safeLvl === 3 && bonus >= 1) return { title: '🟣 Platinum IV (Intermediate+)', diff: 'hard' };
+  return base;
+}
+
+// =========================================================================
+// V6: SEPARATE ENGLISH GRAMMAR & VOCABULARY TOPICS + YOUTUBE LINKS
+// =========================================================================
+const ENGLISH_TOPICS = [
+  {
+    id: 'pronouns',
+    title: 'Olmoshlar (Pronouns)',
+    levelTag: 'Beginner / Etap 1',
+    summary: 'Shaxs, egalik va ko‘rsatish olmoshlari gapda ot o‘rnida keladi. I, you, he, she, it, we, they — shaxs olmoshlari; my, your, his, her, our, their — egalik sifatlari.',
+    rules: [
+      'I / We / You / They bilan fe’l asosiy shaklda keladi (I read books every day).',
+      'He / She / It bilan hozirgi zamonda fe’lga -s/-es qo‘shiladi (She reads a book).',
+      'This / That (birlik) va These / Those (ko‘plik) narsalarni ko‘rsatish uchun ishlatiladi.'
+    ],
+    examples: [
+      'This is my bag. — Bu mening sumkam.',
+      'She gives me a pen. — U menga ruchka beradi.',
+      'Those apples are sweet. — Ana u olmalar shirin.'
+    ],
+    checkQ: {
+      q: '___ is a new student in our school. (U bizning maktabdagi yangi o‘quvchi.)',
+      opts: ['She', 'They', 'We'],
+      ans: 'She'
+    },
+    ytQuery: 'English grammar pronouns explained for beginners'
+  },
+  {
+    id: 'tenses',
+    title: 'Zamonlar (Tenses)',
+    levelTag: 'Beginner–Intermediate / Etap 1–3',
+    summary: 'Ingliz tilida ish-harakatning qachon sodir bo‘lishini ko‘rsatuvchi asosiy zamonlar: Present Simple (odatiy/doimiy), Past Simple (o‘tgan), Future Simple (kelajak).',
+    rules: [
+      'Present Simple: kundalik odat va haqiqatlar (I go to school; He plays football).',
+      'Past Simple: o‘tgan zamonda tugagan ish (-ed yoki noto‘g‘ri fe’l: went, saw, bought).',
+      'Future Simple: will + fe’l — kelajakdagi reja yoki va’da (I will travel tomorrow).'
+    ],
+    examples: [
+      'I drink water every morning. (Present Simple)',
+      'We visited the museum yesterday. (Past Simple)',
+      'They will buy a car next year. (Future Simple)'
+    ],
+    checkQ: {
+      q: 'Yesterday I ___ a very interesting book. (Kecha men juda qiziqarli kitob o‘qidim.)',
+      opts: ['read', 'will read', 'am reading'],
+      ans: 'read'
+    },
+    ytQuery: 'English tenses past present future for beginners'
+  },
+  {
+    id: 'verbs',
+    title: 'Fe’llar (Verbs)',
+    levelTag: 'Beginner–Upper / Etap 1–4',
+    summary: 'Fe’l harakat yoki holatni bildiradi. To be (am/is/are), to have, muntazam (regular) va noto‘g‘ri (irregular) fe’llarni farqlash juda muhim.',
+    rules: [
+      'To be: I am, He/She/It is, We/You/They are — holat, kasb, joyni bildiradi.',
+      'Regular verbs: o‘tgan zamonda -ed qo‘shiladi (work -> worked, play -> played).',
+      'Irregular verbs: shakli o‘zgaradi (go -> went -> gone, take -> took -> taken).'
+    ],
+    examples: [
+      'The train is at the station. — Poyezd bekatda.',
+      'We open the window in summer. — Yozda derazani ochamiz.',
+      'He took his key and left. — U kalitini oldi va chiqib ketdi.'
+    ],
+    checkQ: {
+      q: 'Which one is an irregular verb past form? (Qaysi biri noto‘g‘ri fe’lning o‘tgan zamoni?)',
+      opts: ['went', 'played', 'helped'],
+      ans: 'went'
+    },
+    ytQuery: 'English verbs regular and irregular verbs lesson'
+  },
+  {
+    id: 'nouns-articles',
+    title: 'Otlar va Artikl (Nouns & Articles)',
+    levelTag: 'Beginner / Etap 1',
+    summary: 'A / An noaniq artikllari sanaladigan birlik otdan oldin, The aniq artikl esa suhbatdoshga ma’lum yoki yagona narsa oldidan qo‘llanadi.',
+    rules: [
+      'a + undosh tovush (a book, a car, a university).',
+      'an + unli tovush (an apple, an orange, an hour).',
+      'the — aniq yoki avval aytilgan narsa uchun (the sun, the book on the table).'
+    ],
+    examples: [
+      'I see an apple and a banana. — Men olma va banan ko‘ryapman.',
+      'The door is closed. — Eshik yopiq.'
+    ],
+    checkQ: {
+      q: 'She wants to eat ___ orange. (U apelsin yemoqchi.)',
+      opts: ['an', 'a', 'the (only)'],
+      ans: 'an'
+    },
+    ytQuery: 'English articles a an the rules for beginners'
+  },
+  {
+    id: 'prepositions-adj',
+    title: 'Predloglar va Sifatlar (Prepositions & Adjectives)',
+    levelTag: 'Elementary–Upper / Etap 2–4',
+    summary: 'Sifatlar otning belgisini bildiradi (big, fast, green), predloglar esa vaqt va makon munosabatini ko‘rsatadi (in, on, at).',
+    rules: [
+      'in — oylar, yillar, fasllar va yopiq joylar (in July, in the room).',
+      'on — kunlar, sanalar va yuza ustida (on Monday, on the table).',
+      'at — aniq vaqt va muayyan nuqta (at 5 o’clock, at school).'
+    ],
+    examples: [
+      'The cat is on the chair. — Mushuk stul ustida.',
+      'We meet at school at 9:00. — Biz maktabda soat 9:00 da uchrashamiz.'
+    ],
+    checkQ: {
+      q: 'Our lesson starts ___ 8:30 AM. (Darsimiz 8:30 da boshlanadi.)',
+      opts: ['at', 'in', 'on'],
+      ans: 'at'
+    },
+    ytQuery: 'English prepositions in on at time and place'
+  },
+  {
+    id: 'adverbs',
+    title: 'Ravishlar (Adverbs)',
+    levelTag: 'Elementary / Etap 2',
+    summary: 'Ravish fe’l, sifat yoki boshqa ravishni izohlaydi. Qanday, qachon, qayerda yoki qanchalik degan savollarga javob beradi.',
+    rules: ['Ko‘p ravishlar sifatga -ly qo‘shish orqali yasaladi: quick → quickly.', 'Chastota ravishlari: always, usually, often, sometimes, never.', 'Be fe’lidan keyin chastota ravishi odatda keladi: She is always kind.'],
+    examples: ['He speaks slowly. — U sekin gapiradi.', 'I usually wake up early. — Men odatda erta uyg‘onaman.'],
+    checkQ: { q: 'She sings ___. (U chiroyli kuylaydi.)', opts: ['beautifully', 'beautiful', 'beauty'], ans: 'beautifully' },
+    ytQuery: 'English adverbs grammar lesson'
+  },
+  {
+    id: 'modal-verbs',
+    title: 'Modal fe’llar (Modal Verbs)',
+    levelTag: 'Elementary–Intermediate / Etap 2–3',
+    summary: 'Modal fe’llar imkoniyat, majburiyat, ruxsat, maslahat yoki ehtimolni bildiradi.',
+    rules: ['Can — qobiliyat yoki ruxsat: I can swim.', 'Must — kuchli majburiyat: You must study.', 'Should — maslahat: You should rest. Modal fe’ldan keyin to‘siz fe’lning asosiy shakli keladi.'],
+    examples: ['Can you help me? — Menga yordam bera olasizmi?', 'You should practise every day. — Har kuni mashq qilishingiz kerak.'],
+    checkQ: { q: 'You ___ wear a seat belt. (Xavfsizlik kamari taqishingiz shart.)', opts: ['must', 'can', 'might'], ans: 'must' },
+    ytQuery: 'English modal verbs can must should lesson'
+  },
+  {
+    id: 'passive',
+    title: 'Majhul nisbat (Passive Voice)',
+    levelTag: 'Intermediate / Etap 3',
+    summary: 'Passive Voice gapda ishni kim bajarganidan ko‘ra, ish-harakat ta’sir qilgan narsa yoki shaxs muhim bo‘lganda ishlatiladi.',
+    rules: ['Asosiy qolip: be + V3.', 'Present Simple Passive: am/is/are + V3.', 'Past Simple Passive: was/were + V3.'],
+    examples: ['The room is cleaned every day. — Xona har kuni tozalanadi.', 'The letter was sent yesterday. — Xat kecha yuborildi.'],
+    checkQ: { q: 'The cake ___ made yesterday.', opts: ['was', 'is', 'are'], ans: 'was' },
+    ytQuery: 'English passive voice grammar lesson'
+  },
+  {
+    id: 'conditionals',
+    title: 'Shart gaplar (Conditionals)',
+    levelTag: 'Intermediate / Etap 3–4',
+    summary: 'Conditionals shart va uning natijasini ifodalaydi. Zero, First, Second va Third Conditional turlari mavjud.',
+    rules: ['Zero: If + Present Simple, Present Simple — umumiy haqiqat.', 'First: If + Present Simple, will + V1 — real kelajak ehtimoli.', 'Second: If + Past Simple, would + V1 — hozirgi yoki kelajakdagi faraz.'],
+    examples: ['If you heat ice, it melts. — Muzni isitsangiz, u eriydi.', 'If it rains, I will stay home. — Yomg‘ir yog‘sa, uyda qolaman.'],
+    checkQ: { q: 'If I study, I ___ pass the exam.', opts: ['will', 'would have', 'am'], ans: 'will' },
+    ytQuery: 'English conditionals zero first second conditional lesson'
+  }
+
+];
+
+function ytSearchUrl(q) {
+  return 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+}
+
+function grammarTopics(initialTopicId = null) {
+  show('📘 Ingliz tili mavzulari');
+  mode = 'topics';
+  const c = $('content');
+
+  let activeId = initialTopicId || ENGLISH_TOPICS[0].id;
+  const chipRow = node('div', '', c);
+  chipRow.className = 'topic-chip-row';
+
+  const searchBox = node('input', '');
+  searchBox.placeholder = 'Mavzu qidirish (masalan: olmosh, zamon, fe’l, tense, verb)...';
+  searchBox.style.width = '100%';
+
+  const detailArea = node('div', '', c);
+
+  function renderChips(filterText = '') {
+    chipRow.replaceChildren();
+    const q = filterText.trim().toLowerCase();
+    const filtered = ENGLISH_TOPICS.filter(t =>
+      !q ||
+      t.title.toLowerCase().includes(q) ||
+      t.summary.toLowerCase().includes(q) ||
+      t.rules.some(r => r.toLowerCase().includes(q))
+    );
+    if (!filtered.length) {
+      node('small', 'Mos mavzu topilmadi — AI Ustoz yoki YouTube qidiruvidan foydalaning.', chipRow);
+      return;
+    }
+    if (!filtered.some(t => t.id === activeId)) activeId = filtered[0].id;
+    filtered.forEach(t => {
+      const ch = document.createElement('button');
+      ch.type = 'button';
+      ch.className = 'topic-chip' + (t.id === activeId ? ' active' : '');
+      ch.textContent = t.title;
+      ch.onclick = () => {
+        activeId = t.id;
+        renderChips(searchBox.value);
+        renderDetail();
+      };
+      chipRow.append(ch);
+    });
+  }
+
+  function renderDetail() {
+    detailArea.replaceChildren();
+    const t = ENGLISH_TOPICS.find(x => x.id === activeId) || ENGLISH_TOPICS[0];
+    const box = node('div', '', detailArea);
+    box.className = 'grammar-box';
+    node('small', t.levelTag, box);
+    node('h3', t.title, box);
+    node('p', t.summary, box);
+
+    const bRules = node('b', '📌 Asosiy qoidalar:', box);
+    bRules.style.display = 'block';
+    bRules.style.marginTop = '8px';
+    const ul = document.createElement('ul');
+    t.rules.forEach(r => {
+      const li = document.createElement('li');
+      li.textContent = r;
+      li.style.marginBottom = '4px';
+      ul.append(li);
+    });
+    box.append(ul);
+
+    const bEx = node('b', '✍️ Misollar:', box);
+    bEx.style.display = 'block';
+    const exBox = node('div', '', box);
+    exBox.className = 'example-box';
+    t.examples.forEach(ex => node('div', '• ' + ex, exBox));
+
+    // Mini check question
+    const cq = t.checkQ;
+    const bChk = node('b', '🧪 Tezkor tekshiruv:', box);
+    bChk.style.display = 'block';
+    bChk.style.marginTop = '10px';
+    node('p', cq.q, box);
+    const optGrid = node('div', '', box);
+    optGrid.className = 'grid3';
+    cq.opts.forEach(opt => {
+      btn(opt, () => {
+        if (opt === cq.ans) {
+          state.xp += 5;
+          state.tokens += 5;
+          Sound.play('hit');
+          save();
+          $('status').textContent = `✅ To‘g‘ri! (+5 XP, +5 🪙) — "${cq.ans}" to‘g‘ri javob.`;
+        } else {
+          Sound.play('wrong');
+          $('status').textContent = `❌ Qayta urinib ko‘ring. To‘g‘ri javob: "${cq.ans}".`;
+        }
+      }, optGrid);
+    });
+
+    // YouTube link for deeper video explanation
+    const ytWrap = node('div', '', box);
+    ytWrap.style.marginTop = '12px';
+    const ytA = document.createElement('a');
+    ytA.className = 'yt-link-btn';
+    ytA.href = ytSearchUrl(t.ytQuery);
+    ytA.target = '_blank';
+    ytA.rel = 'noopener noreferrer';
+    ytA.textContent = '▶️ YouTube’dan shu mavzu bo‘yicha video darslar';
+    ytWrap.append(ytA);
+
+    btn('🤖 AI Ustozga savol berish', () => aiTutor(t.title + ' haqida batafsil tushuntirib bering'), ytWrap);
+  }
+
+  searchBox.oninput = () => {
+    renderChips(searchBox.value);
+    renderDetail();
+  };
+
+  renderChips('');
+  renderDetail();
+}
+
+// =========================================================================
+// V6: AI USTOZ (Q&A, TOPIC EXPLANATION, YOUTUBE LINK + ADMIN ASSISTANT)
+// =========================================================================
+function buildTutorAnswer(promptText) {
+  const raw = (promptText || '').trim();
+  const low = raw.toLowerCase();
+
+  // Check if matches one of the grammar topics
+  const matchedTopic = ENGLISH_TOPICS.find(t =>
+    low.includes('olmosh') && t.id === 'pronouns' ||
+    low.includes('pronoun') && t.id === 'pronouns' ||
+    low.includes('zamon') && t.id === 'tenses' ||
+    low.includes('tense') && t.id === 'tenses' ||
+    low.includes('fe’l') && t.id === 'verbs' ||
+    low.includes('fel') && t.id === 'verbs' ||
+    low.includes('verb') && t.id === 'verbs' ||
+    low.includes('artikl') && t.id === 'nouns-articles' ||
+    low.includes('predlog') && t.id === 'prepositions-adj' ||
+    low.includes('sifat') && t.id === 'prepositions-adj'
+  );
+
+  if (matchedTopic) {
+    return {
+      text: `AI Ustoz (${matchedTopic.title}):\n${matchedTopic.summary}\n\nQoidalar:\n- ${matchedTopic.rules.join('\n- ')}\n\nMisol:\n${matchedTopic.examples[0]}\n\nKengroq video rolik uchun pastdagi YouTube havolasini oching yoki yana savol bering!`,
+      ytQuery: matchedTopic.ytQuery
+    };
+  }
+
+  // Check if user asks about a word from WORDS database
+  const foundWord = WORDS.find(w =>
+    (w.en && low.includes(w.en.toLowerCase())) ||
+    (w.uz && low.includes(w.uz.toLowerCase())) ||
+    (w.ru && low.includes(w.ru.toLowerCase()))
+  );
+  if (foundWord) {
+    return {
+      text: `Bazamizdagi so‘z topildi:\n🇬🇧 English: ${foundWord.en}\n🇺🇿 O‘zbekcha: ${foundWord.uz}\n🇷🇺 Русский: ${foundWord.ru}\n📚 Bosqich: ${names[(foundWord.level || 1) - 1]} (${foundWord.topic})\n\nMisol gap: "I see a ${foundWord.en} today."`,
+      ytQuery: `${foundWord.en} meaning example English lesson`
+    };
+  }
+
+  // General helpful tutor response
+  const qClean = raw || 'English grammar';
+  return {
+    text: `AI Ustoz javobi ("${qClean}"):\n1) Qisqa tushuntirish: Ingliz tilida gap tartibi odatda "Ega + Fe’l + To‘ldiruvchi" ko‘rinishida bo‘ladi (masalan: I read books).\n2) Maslahat: Avval bazadagi so‘z va mavzuni ko‘ring, so‘ng kengroq tushuntirish va video rolik uchun quyidagi YouTube havolasiga o‘ting.`,
+    ytQuery: `${qClean} English grammar explanation`
+  };
+}
+
+function aiTutor(prefillQuery = '') {
+  show('🤖 AI Ustoz va Admin Yordamchisi');
+  mode = 'tutor';
+  const c = $('content');
+
+  const card = node('div', '', c);
+  card.className = 'tutor-card';
+  node('b', '🎓 AI Ustoz: so‘zlar, tarjima, grammatika va turli savollarga javob beradigan shaxsiy yordamchi', card);
+
+  const quickRow = node('div', '', card);
+  quickRow.className = 'topic-chip-row';
+  [
+    'Olmoshlar (Pronouns) nima?',
+    'Zamonlar (Tenses) farqi',
+    'Fe’llar (Verbs) qoidasi',
+    'book so‘zi haqida'
+  ].forEach(qTxt => {
+    const ch = document.createElement('button');
+    ch.type = 'button';
+    ch.className = 'topic-chip';
+    ch.textContent = qTxt;
+    ch.onclick = () => {
+      inp.value = qTxt;
+      runAsk();
+    };
+    quickRow.append(ch);
+  });
+
+  const inp = node('input', '');
+  inp.placeholder = 'Istalgan savol yoki so‘zni yozing (masalan: run so‘zining ma’nolari, Present Perfect, tarjima...)';
+  inp.value = prefillQuery;
+  inp.style.width = '100%';
+  inp.className = 'tutor-input';
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') runAsk(); });
+  card.append(inp);
+
+  const askBtn = btn('💬 AI Ustozdan so‘rash', runAsk, card);
+  const replyBox = node('div', '', card);
+  replyBox.className = 'tutor-msg';
+  replyBox.textContent = 'Istalgan so‘z, ibora yoki savolingizni yuboring. AI mavjud bilimlari asosida tushuntiradi; inglizcha so‘zlar uchun tarjima, talaffuz, ma’nolar va misollar beradi.';
+
+  const ytArea = node('div', '', card);
+
+  function renderYt(queryStr) {
+    ytArea.replaceChildren();
+    const a = document.createElement('a');
+    a.className = 'yt-link-btn';
+    a.href = ytSearchUrl(queryStr);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = `▶️ YouTube’dan "${queryStr}" bo‘yicha video topish`;
+    ytArea.append(a);
+  }
+  renderYt('English grammar pronouns tenses verbs');
+
+  let lastAnswer = '';
+  let recognition = null;
+  let tutorHistory = [];
+  let currentAudio = null;
+  const voiceState = node('div', 'Ovozli savol: brauzeringiz qo‘llasa mikrofon orqali gapiring.', card);
+  voiceState.className = 'tutor-state';
+  const voiceControls = node('div', '', card);
+  voiceControls.className = 'voice-controls';
+  const voiceLang = node('select', '', card);
+  voiceLang.className = 'voice-select';
+  voiceLang.innerHTML = '<option value="uz-UZ">O‘zbekcha ovozli savol</option><option value="en-US">English voice question</option><option value="ru-RU">Русский голосовой вопрос</option>';
+  const voiceChoice = node('select', '', card);
+  voiceChoice.className = 'voice-select';
+  voiceChoice.innerHTML = '<option value="coral">Coral — tabiiy va yoqimli</option><option value="marin">Marin — ravon va ifodali</option><option value="cedar">Cedar — tiniq va sokin</option><option value="nova">Nova — jonli ovoz</option><option value="shimmer">Shimmer — yumshoq ovoz</option><option value="sage">Sage — vazmin ovoz</option><option value="alloy">Alloy — neytral ovoz</option>';
+  const voiceHint = node('small', 'Tabiiy AI ovozi uchun serverda OpenAI API kaliti bo‘lishi kerak. Ovoz sifati tanlangan ovozga bog‘liq.', card);
+  voiceHint.style.display = 'block';
+  const micBtn = btn('🎙️ Ovoz bilan savol berish', startVoice, voiceControls);
+  const speakBtn = btn('🔊 Javobni ovoz chiqarib o‘qish', () => speakAnswer(lastAnswer), voiceControls);
+  const stopSpeakBtn = btn('⏹️ Ovozni to‘xtatish', () => { window.speechSynthesis?.cancel(); if (currentAudio) { currentAudio.pause(); currentAudio = null; } voiceState.textContent = 'Ovoz to‘xtatildi.'; }, voiceControls);
+  speakBtn.classList.add('alt'); stopSpeakBtn.classList.add('alt');
+
+  async function runAsk() {
+    const question = inp.value.trim();
+    if (!question) {
+      voiceState.textContent = 'Avval savolingizni yozing yoki mikrofon orqali ayting.';
+      return;
+    }
+    askBtn.disabled = true;
+    askBtn.textContent = '⏳ AI javob tayyorlamoqda...';
+    replyBox.textContent = 'Savolingiz AI Ustozga yuborilmoqda...';
+    try {
+      const response = await fetch('/api/tutor', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question, history: tutorHistory })
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        const local = buildTutorAnswer(question);
+        lastAnswer = local.text + (data.error ? '\n\n⚠️ ' + data.error : '\n\nHozircha mahalliy bilim bazasidan foydalanildi.');
+        replyBox.textContent = lastAnswer;
+        renderYt(local.ytQuery || question + ' English lesson');
+        voiceState.textContent = data.code === 'AI_NOT_CONFIGURED'
+          ? 'Haqiqiy AI server kaliti sozlanmagan. Mahalliy javob ko‘rsatildi.'
+          : (data.error || 'AI xizmati vaqtincha ishlamadi. Mahalliy javob ko‘rsatildi.');
+      } else {
+        lastAnswer = data.answer;
+        replyBox.textContent = data.answer;
+        renderYt(question + ' English lesson explanation');
+        voiceState.textContent = '✅ AI Ustoz javob berdi. Javobni ovozda eshitishingiz mumkin.';
+      }
+      tutorHistory.push({ role: 'user', content: question }, { role: 'assistant', content: lastAnswer });
+      tutorHistory = tutorHistory.slice(-8);
+      Sound.play('power');
+      $('status').textContent = 'AI Ustoz javobi tayyor.';
+    } catch (err) {
+      const local = buildTutorAnswer(question);
+      lastAnswer = local.text + '\n\nInternet yoki server bilan aloqa yo‘q. Hozircha mahalliy javob ko‘rsatildi.';
+      replyBox.textContent = lastAnswer;
+      renderYt(local.ytQuery || question + ' English lesson');
+      voiceState.textContent = 'Ulanish xatosi: mahalliy yordamchi ishlatildi.';
+    } finally {
+      askBtn.disabled = false;
+      askBtn.textContent = '💬 AI Ustozdan so‘rash';
+    }
+  }
+
+  function startVoice() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      voiceState.textContent = 'Brauzeringiz ovozli kiritishni qo‘llamaydi. Chrome yoki Edge brauzeridan foydalaning.';
+      return;
+    }
+    try {
+      if (recognition) recognition.stop();
+      recognition = new SpeechRecognition();
+      recognition.lang = voiceLang.value;
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.onstart = () => { micBtn.textContent = '🎙️ Tinglayapman...'; voiceState.textContent = 'Gapiring, savolingiz tinglanmoqda.'; };
+      recognition.onresult = event => {
+        inp.value = event.results[0][0].transcript;
+        voiceState.textContent = 'Ovoz matnga aylantirildi. AI javob tayyorlamoqda...';
+        runAsk();
+      };
+      recognition.onerror = event => { voiceState.textContent = 'Mikrofon xatosi: ' + event.error + '. Mikrofon ruxsatini tekshiring.'; };
+      recognition.onend = () => { micBtn.textContent = '🎙️ Ovoz bilan savol berish'; };
+      recognition.start();
+    } catch (err) {
+      voiceState.textContent = 'Mikrofonni ishga tushirib bo‘lmadi: ' + err.message;
+    }
+  }
+
+  async function speakAnswer(text) {
+    if (!text) {
+      voiceState.textContent = 'Avval AI Ustozdan javob oling.';
+      return;
+    }
+    window.speechSynthesis?.cancel();
+    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+    speakBtn.disabled = true;
+    speakBtn.textContent = '⏳ Ovoz tayyorlanmoqda...';
+    try {
+      const response = await fetch('/api/tts', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text.slice(0, 3500), voice: voiceChoice.value })
+      });
+      if (!response.ok) {
+        let problem = {};
+        try { problem = await response.json(); } catch (_) {}
+        throw new Error(problem.error || 'Tabiiy AI ovozi hozircha mavjud emas.');
+      }
+      const audioBlob = await response.blob();
+      const audioUrl = URL.createObjectURL(audioBlob);
+      currentAudio = new Audio(audioUrl);
+      currentAudio.onended = () => { URL.revokeObjectURL(audioUrl); currentAudio = null; voiceState.textContent = 'Ovozli javob tugadi.'; };
+      currentAudio.onerror = () => { URL.revokeObjectURL(audioUrl); currentAudio = null; voiceState.textContent = 'Audio ijro etilmadi.'; };
+      await currentAudio.play();
+      voiceState.textContent = '🔊 Tabiiy AI ovozi ijro etilmoqda...';
+    } catch (err) {
+      // Browser voice is a fallback; available voices depend on the user's device.
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance(text.slice(0, 7000));
+        const lower = text.toLowerCase();
+        const lang = /[а-яё]/i.test(text) ? 'ru' : (/[a-z]/i.test(text) ? 'en' : 'uz');
+        const voices = window.speechSynthesis.getVoices();
+        const chosen = voices.find(v => v.lang.toLowerCase().startsWith(lang)) || voices.find(v => v.lang.toLowerCase().startsWith('uz'));
+        if (chosen) utterance.voice = chosen;
+        utterance.lang = chosen?.lang || (lang === 'ru' ? 'ru-RU' : lang === 'en' ? 'en-US' : 'uz-UZ');
+        utterance.rate = 0.92;
+        utterance.pitch = 1.02;
+        utterance.onstart = () => { voiceState.textContent = '🔊 Qurilmadagi ovoz ishlatilmoqda. ' + err.message; };
+        utterance.onend = () => { voiceState.textContent = 'Ovozli javob tugadi.'; };
+        window.speechSynthesis.speak(utterance);
+      } else {
+        voiceState.textContent = err.message;
+      }
+    } finally {
+      speakBtn.disabled = false;
+      speakBtn.textContent = '🔊 Javobni ovoz chiqarib o‘qish';
+    }
+  }
+
+  if (prefillQuery) runAsk();
+
+  // Admin Assistant Section
+  const adm = node('div', '', c);
+  adm.className = 'admin-box';
+  node('h3', '🛡️ Admin Yordamchisi (AI Admin)', adm);
+  node('p', 'Admin uchun lug‘at va mavzu bazasini kengaytirish vositalari. Diqqat: admin huquqi server darajasida himoyalanmaguncha bu bo‘limni ommaviy muhitda maxfiy deb hisoblamang.', adm);
+
+  const enInp = node('input', ''); enInp.placeholder = 'English so‘z (masalan: teacher)'; enInp.style.width = '100%'; adm.append(enInp);
+  const uzInp = node('input', ''); uzInp.placeholder = 'O‘zbekcha tarjima (masalan: o‘qituvchi)'; uzInp.style.width = '100%'; adm.append(uzInp);
+  const ruInp = node('input', ''); ruInp.placeholder = 'Русский перевод (masalan: учитель)'; ruInp.style.width = '100%'; adm.append(ruInp);
+  const lvlSel = node('select', '');
+  lvlSel.innerHTML = '<option value="1">Etap 1: Beginner</option><option value="2">Etap 2: Elementary</option><option value="3">Etap 3: Intermediate</option><option value="4">Etap 4: Upper Intermediate</option>';
+  lvlSel.style.width = '100%';
+  adm.append(lvlSel);
+
+  const pre = node('pre', '', adm);
+  pre.className = 'admin-pre';
+  pre.textContent = `Bazada jami so‘zlar: ${WORDS.length} ta | Joriy etap: ${names[state.level - 1]} | O‘yinchilar o‘rganish holati tayyor.`;
+
+  btn('➕ Yangi so‘z JSON yaratish va bazaga qo‘shish', () => {
+    const en = enInp.value.trim();
+    const uz = uzInp.value.trim();
+    const ru = ruInp.value.trim();
+    const lvl = Number(lvlSel.value) || 1;
+    if (!en || !uz || !ru) {
+      $('status').textContent = '⚠️ Iltimos, ingliz, o‘zbek va rus so‘zlarini kiriting.';
+      return;
+    }
+    const newItem = {
+      id: 'custom_' + Date.now(),
+      en,
+      uz,
+      ru,
+      kind: 'word',
+      topic: 'Admin qo‘shgan so‘zlar',
+      level: lvl
+    };
+    WORDS.push(newItem);
+    pre.textContent = JSON.stringify(newItem, null, 2);
+    save();
+    Sound.play('win');
+    $('status').textContent = `✅ "${en}" so‘zi joriy sessiya bazasiga qo‘shildi va JSON tayyorlandi!`;
+  }, adm);
+
+  btn('📋 JSONni nusxalash', () => {
+    if (navigator.clipboard && pre.textContent) {
+      navigator.clipboard.writeText(pre.textContent).then(() => {
+        $('status').textContent = '📋 JSON matni buferga nusxalandi!';
+      }).catch(() => {
+        $('status').textContent = 'JSON tayyor — yuqoridagi oynadan nusxalab oling.';
+      });
+    }
+  }, adm);
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "war-word-battle",
+  "version": "6.2.1",
+  "private": true,
+  "description": "War Word Battle V6.2.1 — Node.js deployment fix, AI Tutor and voice",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
